@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/nav.css">
+    <link rel="stylesheet" href="./css/lekce2.css">
+    
+    <title>BlendIt</title>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="./scripts/lekce2.js" type="module"></script>
+
+</head>
+
+<body>
+       <header class="header">
+        <a href="./index.html" class="logo">
+            <img src="./images/header-home.png" width="150px" alt="logo">
+        </a>
+
+        <ul class="nav-ul">
+            <li><a href="./index.html">ÚVOD</a></li>
+            <li><a href="./blender.html">BLENDER</a></li>
+            <li><a href="tahak.html">PŘEHLED KLÁVESOVÝCH ZKRATEK</a></li>
+            <li>
+            <a href="#">LEKCE ⤵︎</a>
+            <ul class="dropdown">
+                <li><a  href="lekce1.html">LEKCE 1 - 3D PROSTŘEDÍ</a></li>
+                <li><a class="active" href="lekce2.html">LEKCE 2 - ZÁKLADNÍ TRANSFORMACE</a></li>
+                <li><a href="lekce3.html">LEKCE 3 - NOVÉ OBJEKTY</a></li>
+                <li><a href="lekce4.html">LEKCE 4 - ZÁKLADNÍ MODELOVÁNÍ</a></li>
+                <li><a href="lekce5.html">LEKCE 5 - BARVY PRO OBJEKTY</a></li>
+                <li><a href="lekce6.html">LEKCE 6 - KAMERA</a></li>
+                <li><a href="lekce7.html">LEKCE 7 - SVĚTLO</a></li>
+                <li><a href="lekce8.html">LEKCE 8 - RENDER</a></li>
+            </ul>
+            </li>
+            <li><a href="./o-projektu.html">O PROJEKTU</a></li>
+        </ul>
+        </header>
+
+        <section class="hero">
+            <div class="nadpis">
+                <h2>2. LEKCE - ZÁKLADNÍ TRANSFORMACE</h2>
+            </div>
+            <div class="popis">
+                <div id="kostka" class="kostka">
+
+                </div>
+            </div>
+        </section>
+
+        <main>
+            <section id="sekce" class="uvod">
+                <div class="nadpis-sekce">
+                    <h2> - ÚVOD</h2>
+                </div>
+                <div class="kontent">
+                    <p>Blender hojně využívá klávesové zkratky pro urychlení práce. Proto je čas naučit se zkratky, které se nám budou hodit pro základní transformace objektů: </p>
+                    <ul>
+                        <li>• Přesunutí objektu - <kbd><b>G</b></kbd> (Grab)</li>
+                        <li>• Zvětšení/Zmenšení objektu - <kbd><b>S</b></kbd> (Scale)</li>
+                        <li>• Otočení objektu - <b><kbd>R</kbd></b> (Rotate)</li>
+                    </ul>
+                </div>
+           </section>  
+
+           <!--GRAB-->
+            <section id="sekce" class="g">
+                <div class="nadpis-sekce">
+                    <h2> - G (GRAB) - PŘESUNUTÍ OBJEKTU</h2>
+                </div>
+                <div class="kontent">
+                    <ol>
+                        <li>1. Vyber kostku <kbd>LMB</kbd></li>
+                        <li>2. Stiskni <kbd>G</kbd> a kostka se přilepí k tvému kurzoru</li>
+                        <li>3. Pohni myší a uvidíš, jak se kostka přesouvá v prostoru</li>
+                        <li>4. Potvrď levým tlačítkem na myši <kbd>LMB</kbd> nebo zruš pravým <kbd>RMB</kbd> nebo klávesou <kbd>Esc</kbd></li>
+                    </ol>
+                </div>
+                <div class="po-ose">
+                    <div class="nadpis-sekce">
+                        <h2> - PŘESOUVÁNÍ PO OSÁCH</h2>
+                    </div>
+                    <div class="kontent">
+                        <p>Když po stisknutí <kbd>G</kbd> stiskneš <kbd>X</kbd>, <kbd>Y</kbd> nebo <kbd>Z</kbd>, pohyb se omezí jen na jednu osu</p>
+                        <ul>
+                            <li>• <kbd><span class="red">G</span></kbd> <span class="red">+</span> <kbd><span class="red">X</span></kbd> - kostkou hýbeš dopředu a dozadu</li>
+                            <li>• <kbd><span class="green">G</span></kbd> <span class="green"> + </span> <kbd><span class="green">Y</span></kbd> - kostkou hýbeš doleva a doprava</li>
+                            <li>• <kbd><span class="blue">G</span></kbd> <span class="blue">+</span> <kbd><span class="blue">Z</span></kbd> - kostkou hýbeš nahoru a dolů</li>
+                        </ul>
+                    </div>
+                </div>
+           </section>  
+
+           <!--SCALE-->
+            <section id="sekce" class="s">
+                <div class="nadpis-sekce">
+                    <h2> - S (SIZE) - ZMĚNA VELIKOSTI</h2>
+                </div>
+                <div class="kontent">
+                    <ol>
+                        <li>1. Vyber kostku</li>
+                        <li>2. Stiskni <kbd>S</kbd> a pohybem myši změníš velikost kostky</li>
+                        <li>3. Potvrď levým tlačítkem na myši <kbd>LMB</kbd> nebo zruš pravým <kbd>RMB</kbd> nebo klávesou <kbd>Esc</kbd></li>
+                    </ol>
+                </div>
+                <div class="po-ose">
+                    <div class="nadpis-sekce">
+                        <h2> - ZMĚNA VELIKOSTI PO OSÁCH</h2>
+                    </div>
+                    <div class="kontent">
+                        <p>Stejně jako u minulé zkratky, pokud po stistku klávesy <kbd>S </kbd> stiskneš <kbd>X</kbd>, <kbd>Y</kbd> nebo <kbd>Z</kbd>, změníš velikost jen podle jedné osy, takže z kostky budeme mít kvádr</p>
+                        <ul>
+                            <li>• <kbd><span class="red">S</span></kbd> <span class="red">+</span> <kbd><span class="red">X</span></kbd> - zvětšení/zmenšení jen do hloubky</li>
+                            <li>• <kbd><span class="green">S</span></kbd> <span class="green"> + </span> <kbd><span class="green">Y</span></kbd> - zvětšení/zmenšení jen do šířky</li>
+                            <li>• <kbd><span class="blue">S</span></kbd> <span class="blue">+</span> <kbd><span class="blue">Z</span></kbd> - zvětšení/zmenšení jen do výšky</li>
+                        </ul>
+                    </div>
+                </div>
+           </section>  
+
+           <!--ROTATE-->
+           <section id="sekce" class="r">
+                <div class="nadpis-sekce">
+                    <h2> - R (ROTATE) - NATOČENÍ</h2>
+                </div>
+                <div class="kontent">
+                    <ol>
+                        <li>1. Vyber kostku</li>
+                        <li>2. Stiskni <kbd>R</kbd> a pohybem myši kostku otáčíš</li>
+                        <li>3. Potvrď levým tlačítkem na myši <kbd>LMB</kbd> nebo zruš pravým <kbd>RMB</kbd> nebo klávesou <kbd>Esc</kbd></li>
+                    </ol>
+                </div>
+                <div class="po-ose">
+                    <div class="nadpis-sekce">
+                        <h2> - ROTACE PODLE OS</h2>
+                    </div>
+                    <div class="kontent">
+                        <p>I tady funguje práce s osami:</p>
+                        <ul>
+                            <li>• <kbd><span class="red">R</span></kbd> <span class="red">+</span> <kbd><span class="red">X</span></kbd> - rotace kolem osy x</li>
+                            <li>• <kbd><span class="green">R</span></kbd> <span class="green"> + </span> <kbd><span class="green">Y</span></kbd> - rotace kolem osy y</li>
+                            <li>• <kbd><span class="blue">R</span></kbd> <span class="blue">+</span> <kbd><span class="blue">Z</span></kbd> - rotace kolem osy z</li>
+                        </ul>
+                    </div>
+                </div>
+           </section> 
+
+           <section id="sekce" class="shrnuti">
+                <div class="nadpis-sekce">
+                    <h2> - SHRNUTÍ LEKCE</h2>
+                </div>
+                <div class="kontent-shrnuti">
+                    <ul>
+                        <li>• <kbd>G</kbd> = přesunutí</li>
+                        <li>• <kbd>S</kbd> = změna velikosti</li>
+                        <li>• <kbd>R</kbd> = otočení</li>
+                        <li>• Přidáním <kbd><span class="red">X </span></kbd>, <kbd><span class="green">Y</span></kbd> nebo <kbd><span class="blue">Z</span></kbd> určíme osu, podle které se transformace provede.</li>
+
+                    </ul>
+                    <p>Tyto zkratky se v Blenderu používají neustále. Pokud si je zvládneš zapamatovat, jsi na dobré cestě k úspěchu.</p>
+                </div>
+           </section>
+
+            <section class="move">
+                <a href="lekce1.html">< Předchozí lekce </a>
+                <p class="center">2</p>
+                <a href="lekce3.html"> Následující lekce ></a>
+            </section>
+
+        </main>
+        
+    
+
+    <footer>
+        <h6>© Michaela Fenclová</h6>
+    </footer>
+</body>
+</html>

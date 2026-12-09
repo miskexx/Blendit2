@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/nav.css">
+    <link rel="stylesheet" href="./css/lekce8.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="./scripts/lekce6.js" type="module"></script>
+    <title>BlendIt</title>
+
+</head>
+
+<body>
+<header class="header">
+        <a href="./index.html" class="logo">
+            <img src="./images/header-home.png" width="150px" alt="logo">
+        </a>
+
+        <ul class="nav-ul">
+            <li><a href="./index.html">ÚVOD</a></li>
+            <li><a href="./blender.html">BLENDER</a></li>
+            <li><a href="tahak.html">PŘEHLED KLÁVESOVÝCH ZKRATEK</a></li>
+            <li>
+            <a href="#">LEKCE ⤵︎</a>
+            <ul class="dropdown">
+                <li><a href="lekce1.html">LEKCE 1 - 3D PROSTŘEDÍ</a></li>
+                <li><a href="lekce2.html">LEKCE 2 - ZÁKLADNÍ TRANSFORMACE</a></li>
+                <li><a href="lekce3.html">LEKCE 3 - NOVÉ OBJEKTY</a></li>
+                <li><a href="lekce4.html">LEKCE 4 - ZÁKLADNÍ MODELOVÁNÍ</a></li>
+                <li><a href="lekce5.html">LEKCE 5 - BARVY PRO OBJEKTY</a></li>
+                <li><a href="lekce6.html">LEKCE 6 - KAMERA</a></li>
+                <li><a  href="lekce7.html">LEKCE 7 - SVĚTLO</a></li>
+                <li><a class="active"href="lekce8.html">LEKCE 8 - RENDER</a></li>
+            </ul>
+            </li>
+            <li><a href="./o-projektu.html">O PROJEKTU</a></li>
+        </ul>
+        </header>
+
+        <section class="hero">
+            <div class="nadpis">
+                <h2>8. LEKCE - RENDER</h2>
+            </div>
+            <div class="popis">
+                <img src="images/render-img.png" alt="render" width="600px">
+
+                </div> 
+            </div>
+        </section>
+
+        <main>
+            <section id="sekce" class="uvod">
+                <div class="nadpis-sekce">
+                    <h2> - ÚVOD</h2>
+                </div>
+                <div class="kontent">
+                    <p><b>Model</b> máme <b>hotový a nasvícený</b>. 
+                        Teď je čas udělat mu pořádnou <b>"fotku"</b> - v Blenderu se tomu říká <b>render</b>. 
+                        K tomu potřebujeme <b>nastavit kameru a světla</b> tak, aby výsledný obrázek vypadal co nejlépe.</p>
+                </div>
+           </section>
+
+            <section id="sekce" class="render">
+                <div class="nadpis-sekce">
+                    <h2> - RENDER</h2>
+                </div>
+                <div class="kontent">
+                    <p><b>Render</b> je finální obrázek nebo animace, kterou Blender vytvoří z tvé scény. 
+                        Je to něco jako „vyvolání fotky“ - Blender spočítá světla, materiály, stíny i odrazy 
+                        a převede tvou 3D scénu na 2D obrázek. Kvalitu výsledku určuje nastavení renderu.</p>
+                    <ol>
+                        <li>1. <b>Otevření nastavení renderu:</b> vpravo klikni na ikonku fotoaparátu 
+                            (Render Properties). Tady nastavíš kvalitu.</li>
+
+                        <li>2. <b>Výběr render enginu:</b> můžeš použít <b>Cycles</b> (realistický, ale pomalejší) 
+                            nebo <b>Eevee</b> (rychlý, vhodný pro náhledy a stylizované scény).</li>
+
+                        <li>3. <b>Spuštění renderu:</b> stiskni <kbd>F12</kbd> 
+                            (nebo Render ➡ Render Image). Blender vypočítá finální obrázek.</li>
+
+                        <li>4. <b>Uložení obrázku:</b> v okně renderu klikni na Image ➡ Save As… 
+                            a vyber formát a místo uložení.</li>
+                    </ol>
+
+                </div>
+                <div class="video">
+                    <video id="video" width="600" autoplay loop muted class="video-s-okrajem">
+                        <source src="./videos/render.mp4" type="video/mp4">
+                        <source src="./videos/render.mp4" type="video/ogg">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+           </section>
+
+            <section id="sekce" class="shrnuti">
+                <div class="nadpis-sekce">
+                    <h2> - SHRNUTÍ LEKCE</h2>
+                </div>
+                <div class="kontent-shrnuti">
+                    <ul>
+                        <li>• Kamera určuje, co bude vidět na finálním <b>renderu</b>, a dá se ovládat jako každý jiný objekt.</li>
+                        <li>• Světla ovlivňují jas, stíny i atmosféru scény a mění se v panelu <b>Light Data</b>.</li>
+                        <li>• Finální obrázek vytvoříš pomocí <b>F12</b> a kvalitu nastavíš v <b>Render Properties</b>.</li>
+                    </ul>
+                </div>
+           </section>
+
+            <section class="move">
+                <a href="lekce5.html">< Předchozí lekce </a>
+                <p class="center">6</p>
+                <a href="tahak.html">Přehled zkratek ></a>
+            </section>
+                
+
+        </main>
+        
+    
+
+    <footer>
+        <h6>© Michaela Fenclová</h6>
+    </footer>
+</body>
+</html>

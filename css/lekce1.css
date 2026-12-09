@@ -1,0 +1,308 @@
+main {
+  width: min(94%, 1000px);
+  margin: auto;
+}
+
+.hero {
+  width: 100%;
+  margin: 0;
+  padding-top: clamp(16px, 3vw, 32px);
+}
+
+.nadpis {
+  width: min(94%, 1000px);
+  margin: auto;
+}
+
+.nadpis h2 {
+  color: var(--orange);
+  padding-left: clamp(0px, 4vw, 40px);
+  padding-bottom: clamp(12px, 3vw, 20px);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.15;
+}
+
+.popis {
+  background-color: #FFB277;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 4vw, 56px);
+
+  width: 100vw;
+  height: clamp(150px, 18vw, 210px);
+  min-height: 150px;
+
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+
+  padding: 8px clamp(16px, 4vw, 48px);
+  border-radius: 0;
+
+  overflow: hidden;
+}
+
+.popis h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.left,
+.right {
+  flex: 0 1 260px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kostka,
+#kostka {
+  flex: 0 1 300px;
+
+  width: min(30vw, 300px);
+  height: min(16vw, 180px);
+  min-width: 180px;
+  min-height: 130px;
+  max-height: 180px;
+}
+
+#kostka canvas,
+.kostka canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.nadpis-sekce h2 {
+  font-size: clamp(24px, 4.5vw, 32px);
+  color: var(--orange);
+  padding-bottom: 15px;
+  line-height: 1.15;
+}
+
+#sekce {
+  padding-bottom: clamp(48px, 8vw, 80px);
+}
+
+.uvod {
+  padding-top: clamp(36px, 6vw, 50px);
+}
+
+.kontent p,
+.kontent-shrnuti p {
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.65;
+}
+
+.obraz1 {
+  padding-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.obraz1 img {
+  width: min(100%, 720px);
+  height: auto;
+}
+
+#popisek-img {
+  color: #535B73;
+  font-size: clamp(14px, 2vw, 16px);
+  text-align: center;
+}
+
+.kontent ul,
+.kontent-shrnuti ul {
+  padding-top: 20px;
+  padding-left: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  list-style-type: none;
+
+  font-size: clamp(16px, 2vw, 18px);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  color: var(--primary);
+  line-height: 1.6;
+}
+
+.kontent li,
+.kontent-shrnuti li {
+  list-style: none;
+  line-height: 1.6;
+}
+
+.kontent-shrnuti ul {
+  padding-top: 0;
+}
+
+.kontent li,
+.kontent-shrnuti li {
+  line-height: 1.6;
+}
+
+.red {
+  color: #FB4B4B;
+}
+
+.green {
+  color: #32892A;
+}
+
+.blue {
+  color: #3573B5;
+}
+
+.orange {
+  color: var(--orange);
+}
+
+#lightbox-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+#lightbox-overlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  main {
+    width: 92%;
+  }
+
+  .nadpis {
+    width: 92%;
+  }
+
+  .popis {
+    height: 170px;
+    gap: 24px;
+    padding: 8px 24px;
+  }
+
+  .kostka,
+  #kostka {
+    width: 260px;
+    height: 150px;
+    min-width: 220px;
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 600px) {
+  main,
+  .nadpis {
+    width: 94%;
+  }
+
+  .nadpis h2 {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .popis {
+    flex-direction: column;
+    gap: 6px;
+
+    width: 100vw;
+    height: auto;
+    min-height: 260px;
+
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    padding: 14px 12px;
+    border-radius: 0;
+  }
+
+  .popis h1 {
+    font-size: clamp(28px, 10vw, 38px);
+    white-space: normal;
+  }
+
+  .left,
+  .right {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .kostka,
+  #kostka {
+    flex: 0 0 auto;
+    width: min(90vw, 280px);
+    height: 150px;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .nadpis-sekce h2 {
+    text-align: center;
+  }
+
+  .kontent ul,
+  .kontent-shrnuti ul {
+    padding-left: 20px;
+  }
+
+  #sekce {
+    padding-bottom: 48px;
+  }
+
+  .uvod {
+    padding-top: 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nadpis h2 {
+    font-size: 24px;
+  }
+
+  .popis {
+    min-height: 240px;
+    padding: 12px 10px;
+  }
+
+  .popis h1 {
+    font-size: 28px;
+  }
+
+  .kostka,
+  #kostka {
+    width: 240px;
+    height: 130px;
+  }
+
+  .kontent p,
+  .kontent ul,
+  .kontent-shrnuti ul {
+    font-size: 15px;
+  }
+}

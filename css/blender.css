@@ -1,0 +1,189 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+main {
+  width: min(94%, 1200px);
+  margin: auto;
+
+  flex: 1;
+  display: flex;
+}
+
+a {
+  color: var(--orange);
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+
+  width: 100%;
+  min-height: 0;
+  padding: clamp(12px, 3vh, 36px) 0;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(14px, 2.5vh, 26px);
+
+  flex: 1 1 520px;
+  max-width: 780px;
+
+  padding: 10px;
+  margin: 0;
+}
+
+.left h1 {
+  font-size: clamp(32px, 4.6vw, 58px);
+  line-height: 1.05;
+}
+
+.left p {
+  max-width: 760px;
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.5;
+}
+
+.right {
+  flex: 1 1 340px;
+  max-width: 500px;
+  width: 100%;
+  height: clamp(240px, 30vw, 360px);
+}
+
+#model-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .hero {
+    padding: 8px 0;
+    gap: 28px;
+  }
+
+  .left {
+    gap: 12px;
+  }
+
+  .left h1 {
+    font-size: clamp(30px, 4vw, 48px);
+  }
+
+  .left p {
+    font-size: 15px;
+    line-height: 1.42;
+  }
+
+  .right {
+    height: clamp(220px, 28vw, 320px);
+  }
+}
+
+@media (max-height: 650px) and (min-width: 901px) {
+  .left h1 {
+    font-size: clamp(28px, 3.5vw, 42px);
+  }
+
+  .left p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .right {
+    height: 260px;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    min-height: 100vh;
+  }
+
+  main {
+    flex: initial;
+    display: block;
+  }
+
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+
+    min-height: auto;
+    padding: 40px 0;
+  }
+
+  .left {
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+  }
+
+  .left h1 {
+    font-size: clamp(38px, 10vw, 58px);
+  }
+
+  .left p {
+    max-width: 720px;
+  }
+
+  .right {
+    max-width: 100%;
+    height: 350px;
+  }
+}
+
+@media (max-width: 500px) {
+  main {
+    width: 94%;
+  }
+
+  .hero {
+    gap: 24px;
+    padding: 32px 0;
+  }
+
+  .left {
+    gap: 20px;
+    padding: 0;
+  }
+
+  .left h1 {
+    font-size: clamp(34px, 12vw, 44px);
+  }
+
+  .left p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .right {
+    height: 280px;
+  }
+}
+
+@media (max-width: 380px) {
+  .left h1 {
+    font-size: 34px;
+  }
+
+  .left p {
+    font-size: 15px;
+  }
+
+  .right {
+    height: 240px;
+  }
+}

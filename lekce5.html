@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/nav.css">
+    <link rel="stylesheet" href="./css/lekce5.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="./scripts/lekce5.js" type="module"></script>
+    <title>BlendIt</title>
+
+</head>
+
+<body>
+    <header class="header">
+            <a href="./index.html" class="logo">
+                <img src="./images/header-home.png" width="150px" alt="logo">
+            </a>
+
+            <ul class="nav-ul">
+                <li><a href="./index.html">ÚVOD</a></li>
+                <li><a href="./blender.html">BLENDER</a></li>
+                <li><a href="tahak.html">PŘEHLED KLÁVESOVÝCH ZKRATEK</a></li>
+                <li>
+                <a href="#">LEKCE ⤵︎</a>
+                <ul class="dropdown">
+                    <li><a  href="lekce1.html">LEKCE 1 - 3D PROSTŘEDÍ</a></li>
+                    <li><a href="lekce2.html">LEKCE 2 - ZÁKLADNÍ TRANSFORMACE</a></li>
+                    <li><a href="lekce3.html">LEKCE 3 - NOVÉ OBJEKTY</a></li>
+                    <li><a href="lekce4.html">LEKCE 4 - ZÁKLADNÍ MODELOVÁNÍ</a></li>
+                    <li><a class="active" href="lekce5.html">LEKCE 5 - BARVY PRO OBJEKTY</a></li>
+                    <li><a href="lekce6.html">LEKCE 6 - KAMERA</a></li>
+                    <li><a href="lekce7.html">LEKCE 7 - SVĚTLO</a></li>
+                    <li><a href="lekce8.html">LEKCE 8 - RENDER</a></li>
+                </ul>
+                </li>
+                <li><a href="./o-projektu.html">O PROJEKTU</a></li>
+            </ul>
+            </header>
+
+        <section class="hero">
+            <div class="nadpis">
+                <h2>  5. LEKCE - BARVA PRO OBJEKTY</h2>
+            </div>
+            <div class="popis">
+                <div id="model-container">
+
+                </div> 
+            </div>
+        </section>
+
+        <main>
+            <section id="sekce" class="uvod">
+                <div class="nadpis-sekce">
+                    <h2> - ÚVOD</h2>
+                </div>
+                <div class="kontent">
+                    <p> Modely bez barev působí často <b>nudně a nepřehledně</b>. 
+                        Proto je dobré už na začátku naučit, <b>jak objektu přidat barvu</b>. 
+                        V programu <b>Blender</b> se barvy přiřazují pomocí <b>materiálů</b> - každý objekt může mít 
+                        <b>jeden nebo více materiálů</b> a <b>každý materiál</b> může mít svoji vlastní barvu nebo i 
+                        další vlastnosti, jako je lesk či průhlednost. </p>
+                </div>
+           </section>
+
+            <section id="sekce" class="1barva">
+                <div class="nadpis-sekce">
+                    <h2>  - PRVNÍ BARVA</h2>
+                </div>
+                <div class="kontent">
+                    <ol> 
+                        <li>1. <b>Vyber objekt</b> - Klikni <kbd>LMB</kbd> na objekt (např. kostku) a přejdi <kbd>Tab</kbd> do <b>Edit Mode</b>.</li>
+                        <li>2. <b>Otevři záložku materiálů</b> - Vpravo dole klikni na ikonu <b>Material Properties</b> (červená koule).</li> 
+                        <li>3. <b>Přidej nový materiál</b> - Stiskněte tlačítko <b>+</b> a <b>New</b>.</li> 
+                        <li>4. <b>Zvol barvu</b> - V sekci <b>Surface</b> klikni na pole <b>Base Color</b> a vyber barvu.</li> 
+                        <li>5. <b>Aplikuj barvu</b> - Stiskni tlačítko<b> Assign</b> a přepni zobrazení na <b>Material Preview</b> (ikona koule v horní části 3D okna).</li>
+                    </ol> 
+                    <div class="video">
+                        <video id="video" width="600" autoplay loop muted class="video-s-okrajem">
+                            <source src="./videos/prvni-barva.mp4" type="video/mp4">
+                            <source src="./videos/prvni-barva.mp4" type="video/ogg">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+           </section>
+
+            <section id="sekce" class="vic-objektu">
+                <div class="nadpis-sekce">
+                    <h2> - RŮZNÉ BARVY PRO RŮZNÉ OBJEKTY</h2>
+                </div>
+                <div class="kontent">
+                    <p>Pokud máš ve scéně <b>víc objektů</b>, může každý dostat jiný materiál, a tedy i <b>jinou barvu</b>. Jednoduše vyber jiný objekt a zopakuj výše uvedené kroky.</p>
+                </div>
+           </section>
+
+            <section id="sekce" class="vic-barev">
+                <div class="nadpis-sekce">
+                    <h2> - RŮZNÉ BARVY NA JEDNOM OBJEKTYU</h2>
+                </div>
+                <div class="kontent">
+                    <ol>
+                        <li>1. <b>Výběr plochy</b> - Přepni se do <b>Edit Mode</b> <kbd>Tab</kbd> a <b>vyber plochu nebo plochy</b> <kbd>Shift</kbd> + <kbd>LMB</kbd>, které chceš <b>obarvit</b> jinou barvou.</li>
+                        <li>2. <b>Přidej nový materiál</b> - Stiskněte tlačítko <b>+</b> a <b>New</b>.</li> 
+                        <li>3. <b>Zvol barvu</b> - V sekci <b>Surface</b> klikni na pole <b>Base Color</b> a vyber barvu.</li> 
+                        <li>4. <b>Aplikuj barvu</b> - Stiskni tlačítko<b> Assign</b> a přepni zobrazení na <b>Material Preview</b>.</li>
+                        <li>5. <b>Výsledek</b> - <b>Vybraná plocha</b> získá <b>novou barvu</b>, zatímco <b>zbytek objektu</b> si <b>zachová původní</b>.</li>
+                    </ol>
+                    <div class="video">
+                        <video id="video" width="600" autoplay loop muted class="video-s-okrajem">
+                            <source src="./videos/vic-barev.mp4" type="video/mp4">
+                            <source src="./videos/vic-barev.mp4" type="video/ogg">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+           </section>
+
+           <section id="sekce" class="shrnuti">
+                <div class="nadpis-sekce">
+                    <h2> - SHRNUTÍ LEKCE</h2>
+                </div>
+                <div class="kontent-shrnuti">
+                    <ul>
+                        <li>• Barvy se přiřazují pomocí <b>Materiálů</b> v panelu <b>Material Properties</b>.</li>
+                        <li>• Nový materiál se vytváří tlačítkem <b>New</b> a barva se mění v sekci <b>Base Color</b>.</li>
+                        <li>• Jeden objekt může mít více barev, pokud v <b>Edit Mode</b> přidáš nový <b>Materiálový slot</b> a pomocí <b>Assign</b> barvu přiřadíš vybraným plochám.</li>
+                    </ul>
+                </div>
+           </section>
+
+            <section class="move">
+                <a href="lekce4.html">< Předchozí lekce </a>
+                <p class="center">5</p>
+                <a href="lekce6.html"> Následující lekce ></a>
+            </section>
+
+        </main>
+        
+    
+
+    <footer>
+        <h6>© Michaela Fenclová</h6>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/nav.css">
+    <link rel="stylesheet" href="./css/o-projektu.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="./scripts/o-projektu.js" type="module"></script>
+    <title>BlendIt</title>
+
+</head>
+
+<body>
+<header class="header">
+        <a href="./index.html" class="logo">
+            <img src="./images/header-home.png" width="150px" alt="logo">
+        </a>
+
+        <ul class="nav-ul">
+            <li><a href="./index.html">ÚVOD</a></li>
+            <li><a href="./blender.html">BLENDER</a></li>
+            <li><a href="tahak.html">PŘEHLED KLÁVESOVÝCH ZKRATEK</a></li>
+            <li>
+            <a href="#">LEKCE ⤵︎</a>
+            <ul class="dropdown">
+                <li><a  href="lekce1.html">LEKCE 1 - 3D PROSTŘEDÍ</a></li>
+                <li><a href="lekce2.html">LEKCE 2 - ZÁKLADNÍ TRANSFORMACE</a></li>
+                <li><a href="lekce3.html">LEKCE 3 - NOVÉ OBJEKTY</a></li>
+                <li><a href="lekce4.html">LEKCE 4 - ZÁKLADNÍ MODELOVÁNÍ</a></li>
+                <li><a href="lekce5.html">LEKCE 5 - BARVY PRO OBJEKTY</a></li>
+                <li><a href="lekce6.html">LEKCE 6 - KAMERA</a></li>
+                <li><a href="lekce7.html">LEKCE 7 - SVĚTLO</a></li>
+                <li><a href="lekce8.html">LEKCE 8 - RENDER</a></li>
+            </ul>
+            </li>
+            <li><a class="active" href="./o-projektu.html">O PROJEKTU</a></li>
+        </ul>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="nadpis">
+                    <h1>O PROJEKTU</h1>
+                </div>
+                <div class="model" id="model-container">
+
+                </div>
+                <div class="popis">
+                        <p>Jmenuji se <b>Michaela Fenclová</b> a tento projekt vznikl jako <b>součást mé bakalářské práce</b>
+                            na Pedagogické fakultě UK, obor Informační technologie se zaměřením na vzdělávání.<br><br>
+
+                            Vždy jsem byla fascinována tvorbou 3D grafiky, především v <b>softwaru Blender</b>. 
+                            Z vlastní zkušenosti však vím, jak odrazující může být první spuštění tohoto <b>programu</b>.
+
+                            Zjistila jsem však, že <b>pár základních klávesových zkratek</b> dokáže otevřít dveře zvládnutní komplexnějšímu modelování. 
+                            Dnes modeluji pro zábavu a aktivně rozvíjím své dovednosti. 
+                            Všechny 3D modely využité na této webové stránky jsou mé výtvory.<br><br>
+
+                            <b>Hlavním cílem tohoto projektu</b> je právě toto poznání zprostředkovat: vytvořit interaktivní webovou stránku, 
+                            která slouží jako <b>přehledný a přívětivý úvod do práce v Blenderu pro úplné začátečníky</b>. 
+                            Chci odbourat prvotní obavy a ukázat, že práce v softwaru není tak složitá, jak se může na první pohled zdát.<br><br>
+
+                            Pro technické zpracování webové stránky jsem zvolila kombinaci základních webových 
+                            technologií: <b>HTML, CSS a JavaScript</b>. K využití a vytváření 3D grafiky na stránce byla využita javascript knihovna 
+                            <b>Three.js</b>. 
+                        </p>
+                </div>        
+            </section>
+                
+
+        </main>
+        
+    
+
+    <footer>
+        <h6>© Michaela Fenclová</h6>
+    </footer>
+</body>
+</html>

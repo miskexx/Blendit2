@@ -1,0 +1,277 @@
+main {
+  width: min(94%, 1000px);
+  margin: auto;
+}
+
+.hero {
+  width: 100%;
+  margin: 0;
+  padding-top: clamp(16px, 3vw, 32px);
+}
+
+.nadpis {
+  width: min(94%, 1000px);
+  margin: auto;
+}
+
+.nadpis h2 {
+  color: var(--orange);
+  padding-left: clamp(0px, 4vw, 40px);
+  padding-bottom: clamp(12px, 3vw, 20px);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.15;
+}
+
+.popis {
+  background-color: #A7DAD2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100vw;
+  height: clamp(150px, 18vw, 210px);
+  min-height: 150px;
+
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+
+  padding: 8px clamp(16px, 4vw, 48px);
+  overflow: hidden;
+}
+
+#model-container {
+  width: min(92vw, 1000px);
+  height: min(16vw, 180px);
+  min-width: 260px;
+  min-height: 130px;
+  max-height: 180px;
+}
+
+#model-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+#sekce {
+  padding-bottom: clamp(48px, 8vw, 80px);
+}
+
+.uvod {
+  padding-top: clamp(36px, 6vw, 50px);
+}
+
+.nadpis-sekce h2 {
+  color: var(--orange);
+  font-size: clamp(24px, 4.5vw, 32px);
+  line-height: 1.15;
+  padding-bottom: 15px;
+}
+
+.kontent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kontent p,
+.kontent-shrnuti p {
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.65;
+}
+
+.kontent ol {
+  padding-left: 22px;
+
+  font-size: clamp(16px, 2vw, 18px);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  color: var(--primary);
+  line-height: 1.6;
+}
+
+.kontent ol li {
+  padding-left: 4px;
+  margin-bottom: 10px;
+}
+
+.kontent ul,
+.kontent-shrnuti ul {
+  padding-top: 20px;
+  padding-left: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  list-style: none;
+
+  font-size: clamp(16px, 2vw, 18px);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  color: var(--primary);
+  line-height: 1.6;
+}
+
+.kontent-shrnuti ul {
+  padding-top: 0;
+}
+
+.kontent li,
+.kontent-shrnuti li {
+  list-style: none;
+  line-height: 1.6;
+}
+
+.video {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  margin-top: 28px;
+  padding: 0;
+}
+
+.video video,
+#video {
+  display: block;
+  width: min(100%, 600px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.video-s-okrajem {
+  border: 4px solid #d6bdeb;
+}
+
+#lightbox-overlay {
+  display: none;
+
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+  cursor: pointer;
+}
+
+#lightbox-overlay img,
+#lightbox-overlay video {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  cursor: default;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 900px) {
+  main,
+  .nadpis {
+    width: 92%;
+  }
+
+  .popis {
+    height: 170px;
+    padding: 8px 24px;
+  }
+
+  #model-container {
+    width: min(92vw, 800px);
+    height: 150px;
+    min-width: 220px;
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 600px) {
+  main,
+  .nadpis {
+    width: 94%;
+  }
+
+  .nadpis h2 {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .popis {
+    width: 100vw;
+    height: 170px;
+    min-height: 170px;
+
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    padding: 12px;
+  }
+
+  #model-container {
+    width: min(92vw, 520px);
+    height: 145px;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .nadpis-sekce h2 {
+    text-align: center;
+  }
+
+  .kontent ol {
+    padding-left: 22px;
+  }
+
+  .kontent ul,
+  .kontent-shrnuti ul {
+    padding-left: 0;
+  }
+
+  .video {
+    margin-top: 24px;
+  }
+
+  .video-s-okrajem {
+    border-width: 3px;
+  }
+
+  #sekce {
+    padding-bottom: 48px;
+  }
+
+  .uvod {
+    padding-top: 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nadpis h2 {
+    font-size: 24px;
+  }
+
+  .popis {
+    height: 150px;
+    min-height: 150px;
+    padding: 10px;
+  }
+
+  #model-container {
+    width: 94vw;
+    height: 130px;
+  }
+
+  .kontent p,
+  .kontent ul,
+  .kontent-shrnuti ul,
+  .kontent ol {
+    font-size: 15px;
+  }
+}
