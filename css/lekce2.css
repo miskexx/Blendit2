@@ -92,7 +92,7 @@ main {
   list-style: none;
 
   font-size: clamp(16px, 2vw, 18px);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   color: var(--primary);
   line-height: 1.6;
@@ -112,7 +112,7 @@ main {
   padding-left: 22px;
 
   font-size: clamp(16px, 2vw, 18px);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   color: var(--primary);
   line-height: 1.6;
@@ -140,8 +140,233 @@ main {
   color: #3573B5;
 }
 
-.orange {
+.kontent ol li {
+  list-style: decimal;
+}
+
+.kontent ol li::marker {
   color: var(--orange);
+  font-weight: 700;
+}
+
+.tip {
+  padding-top: 20px;
+}
+
+.tip + .tip {
+  padding-top: 10px;
+}
+
+/* transform panel */
+.obraz-panel {
+  padding: 20px 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.obraz-panel img {
+  width: min(100%, 360px);
+  height: auto;
+  border-radius: 8px;
+}
+
+#popisek-img {
+  color: #535B73;
+  font-size: clamp(14px, 2vw, 16px);
+  text-align: center;
+}
+
+/* trefa do ducha */
+.hra-zadani {
+  padding-top: 24px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.hra-ukol {
+  font-family: 'MujFont', sans-serif;
+  font-size: clamp(18px, 2.4vw, 22px) !important;
+  color: var(--orange);
+}
+
+.hra-napoveda {
+  padding-top: 6px;
+}
+
+.hra-btn {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+  background-color: var(--bg);
+
+  font-family: 'MujFont', sans-serif;
+  font-size: clamp(15px, 1.8vw, 18px);
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.hra-btn:hover {
+  background-color: var(--yellow);
+}
+
+.hra {
+  margin-top: 14px;
+
+  display: grid;
+  grid-template-columns: 1fr 210px;
+
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #303030;
+}
+
+.hra-scena {
+  position: relative;
+  height: clamp(300px, 45vw, 420px);
+
+  background-color: #3D3D3D;
+  outline: none;
+}
+
+.hra-scena canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+.hra-scena:focus {
+  box-shadow: inset 0 0 0 3px var(--orange);
+}
+
+/* radek nahore jako v blenderu */
+.hra-stav {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+
+  color: #E6E6E6;
+  font-size: 14px !important;
+  pointer-events: none;
+}
+
+.hra-klikni {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+
+  padding: 6px 14px;
+  border-radius: 20px;
+  background-color: rgba(9, 20, 52, 0.75);
+
+  color: white;
+  font-family: 'MujFont', sans-serif;
+  font-size: clamp(14px, 2vw, 18px) !important;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.hra-scena:focus .hra-klikni {
+  opacity: 0;
+}
+
+.hra-panel {
+  padding: 12px;
+  color: #E6E6E6;
+  font-size: 13px;
+}
+
+.hra-panel-nadpis {
+  padding-bottom: 8px;
+  color: #E6E6E6;
+  font-size: 13px !important;
+  font-weight: 600;
+}
+
+.hra-skupina {
+  padding-bottom: 12px;
+
+  display: grid;
+  grid-template-columns: auto 1fr 14px;
+  align-items: center;
+  gap: 3px 6px;
+}
+
+.hra-skupina span {
+  text-align: right;
+  color: #BDBDBD;
+}
+
+.hra-skupina input {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 6px;
+
+  border: none;
+  border-radius: 4px;
+  background-color: #545454;
+
+  color: white;
+  font-family: var(--font-text);
+  font-size: 13px;
+  text-align: center;
+}
+
+.hra-skupina input:focus {
+  outline: 2px solid var(--orange);
+  background-color: #1D1D1D;
+}
+
+.hra-skupina em {
+  font-style: normal;
+  color: #BDBDBD;
+}
+
+.hra-konec {
+  padding-top: 16px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hra-skore {
+  font-family: 'MujFont', sans-serif;
+  font-size: clamp(18px, 2.4vw, 22px) !important;
+  color: var(--orange);
+}
+
+#lightbox-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+#lightbox-overlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
 }
 
 @media (max-width: 900px) {
@@ -215,6 +440,15 @@ main {
     padding-left: 0;
   }
 
+  .hra {
+    grid-template-columns: 1fr;
+  }
+
+  .hra-zadani {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   #sekce {
     padding-bottom: 48px;
   }
@@ -247,4 +481,34 @@ main {
   .kontent ol {
     font-size: 15px;
   }
+}
+
+/* vlnka hero */
+.popis {
+  --vlnka: clamp(24px, 4vw, 50px);
+  --mezera: clamp(5px, 1vw, 5px);
+  position: relative;
+
+  height: auto;
+  min-height: 0;
+
+  padding-top: var(--mezera);
+  padding-bottom: calc(var(--mezera) + var(--vlnka));
+
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(100% - 3px),
+    #F5EFE6 calc(100% - 3px)
+  );
+}
+
+.popis::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--vlnka);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C160,75 320,5 480,40 C640,75 800,5 960,40 C1120,75 1280,5 1440,40 L1440,80 L0,80 Z' fill='%23F5EFE6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }

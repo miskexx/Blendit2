@@ -69,8 +69,8 @@ function animate() {
     requestAnimationFrame(animate);
 
     if (loadedModel) {
-        targetRotationY.y = mouseX * 0.9; 
-        targetRotationX.x = mouseY * -0.9; 
+        targetRotationY.y = mouseX * 0.35; 
+        targetRotationX.x = mouseY * -0.2; 
 
         loadedModel.rotation.y += (targetRotationY.y - loadedModel.rotation.y) * 0.05;
         loadedModel.rotation.x += (targetRotationX.x - loadedModel.rotation.x) * 0.05;

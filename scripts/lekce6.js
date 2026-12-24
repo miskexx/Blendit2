@@ -1,7 +1,7 @@
 //IMG a VIDEO
 document.addEventListener("DOMContentLoaded", () => {
 
-    const multimedialniElementy = document.querySelectorAll("img, video");
+    const multimedialniElementy = document.querySelectorAll("img:not(.bez-zoomu), video");
 
     const prekryv = document.createElement("div");
     prekryv.id = "lightbox-overlay";

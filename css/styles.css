@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap');
 
 @font-face {
   font-family: 'MujFont';
@@ -14,6 +14,13 @@
   --blue: #9EB6D0;
   --yellow: #EFDA8B;
   --grey: #535B73;
+
+  --font-text: 'Lexend', sans-serif;
+}
+
+::selection {
+  background-color: var(--yellow);
+  color: var(--primary);
 }
 
 *,
@@ -32,7 +39,7 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--primary);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--font-text);
   line-height: 1.5;
 }
 
@@ -75,7 +82,7 @@ h6 {
 
 p {
   font-size: clamp(16px, 2.5vw, 18px);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   color: var(--primary);
   line-height: 1.6;

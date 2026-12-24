@@ -6,6 +6,7 @@
     <link rel="icon" href="./images/favicon.png" type="image/png">
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="stylesheet" href="./css/nav.css">
+    <script src="./scripts/menu.js" defer></script>
     <link rel="stylesheet" href="./css/lekce4.css">
     <title>BlendIt</title>
 
@@ -18,35 +19,52 @@
       }
     </script>
     <script src="./scripts/lekce4.js" type="module"></script>
+    <script src="./scripts/zoom.js" defer></script>
     <script src="./scripts/mrakodrap.js" type="module"></script>
 </head>
 
 <body>
-        <header class="header">
-        <a href="./index.html" class="logo">
-            <img src="./images/header-home.png" width="150px" alt="logo">
-        </a>
-
+    <header class="header">
+        <a href="./index.html" class="logo"><img src="./images/header-home.png" width="150" alt="BlendIt - domů"></a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menu">
             <ul class="nav-ul">
                 <li><a href="./index.html">ÚVOD</a></li>
                 <li><a href="./blender.html">BLENDER</a></li>
-                <li><a href="tahak.html">PŘEHLED KLÁVESOVÝCH ZKRATEK</a></li>
-                <li>
-                <a href="#">LEKCE ⤵︎</a>
-                <ul class="dropdown">
-                    <li><a  href="lekce1.html">LEKCE 1 - 3D PROSTŘEDÍ</a></li>
-                    <li><a href="lekce2.html">LEKCE 2 - ZÁKLADNÍ TRANSFORMACE</a></li>
-                    <li><a href="lekce3.html">LEKCE 3 - NOVÉ OBJEKTY</a></li>
-                    <li><a class="active" href="lekce4.html">LEKCE 4 - ZÁKLADNÍ MODELOVÁNÍ</a></li>
-                    <li><a href="lekce5.html">LEKCE 5 - BARVY PRO OBJEKTY</a></li>
-                    <li><a href="lekce6.html">LEKCE 6 - KAMERA</a></li>
-                    <li><a href="lekce7.html">LEKCE 7 - SVĚTLO</a></li>
-                    <li><a href="lekce8.html">LEKCE 8 - RENDER</a></li>
-                </ul>
+                <li class="dropdown">
+                    <button type="button" class="dropdown-btn active" aria-expanded="false" aria-controls="kurzy-menu">LEKCE</button>
+                    <div class="mega" id="kurzy-menu">
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Základy</p>
+                            <ul>
+                                <li><a href="./lekce0.html">Lekce 0 - Program Tour</a></li>
+                                <li><a href="./lekce1.html">Lekce 1 - 3D prostředí</a></li>
+                                <li><a href="./lekce2.html">Lekce 2 - Základní transformace</a></li>
+                                <li><a href="./lekce3.html">Lekce 3 - Nové objekty</a></li>
+                                <li><a href="./lekce4.html" class="active" aria-current="page">Lekce 4 - Základní modelování</a></li>
+                                <li><a href="./lekce5.html">Lekce 5 - Barvy pro objekty</a></li>
+                                <li><a href="./lekce6.html">Lekce 6 - Kamera</a></li>
+                                <li><a href="./lekce7.html">Lekce 7 - Světlo</a></li>
+                                <li><a href="./lekce8.html">Lekce 8 - Render</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Pokročilejší</p>
+                            <ul>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 9 - Materiály</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 10 - Textury</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 11 - Animace</span></li>
+                            </ul>
+                        </div>
+                    </div>
                 </li>
                 <li><a href="./o-projektu.html">O PROJEKTU</a></li>
             </ul>
-        </header>
+            <a href="./tahak.html" class="zacit">PŘEHLED ZKRATEK</a>
+        </nav>
+    </header>
 
          <section class="hero">
             <div class="nadpis">

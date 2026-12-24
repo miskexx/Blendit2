@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const obrazky = document.querySelectorAll("img");
+  const obrazky = document.querySelectorAll("img:not(.bez-zoomu)");
 
   const prekryv = document.createElement("div");
   prekryv.id = "lightbox-overlay";
@@ -19,6 +19,57 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === prekryv) {
       prekryv.style.display = "none";
     }
+  });
+});
+
+
+//CVICENI S LAMPOU
+document.addEventListener("DOMContentLoaded", () => {
+  const kroky = document.querySelectorAll(".krok");
+  const stav = document.getElementById("kroky-stav");
+
+  function aktualizujStav() {
+    const hotovo = document.querySelectorAll('.krok-check[aria-pressed="true"]').length;
+    const vse = hotovo === kroky.length;
+
+    stav.textContent = vse
+      ? "Hotovo! Dobrá práce, lampu máš."
+      : `${hotovo} ze ${kroky.length} kroků hotovo`;
+    stav.classList.toggle("vse-hotovo", vse);
+  }
+
+  kroky.forEach((krok) => {
+    const check = krok.querySelector(".krok-check");
+
+    check.addEventListener("click", () => {
+      const hotovy = check.getAttribute("aria-pressed") !== "true";
+      check.setAttribute("aria-pressed", hotovy);
+      krok.classList.toggle("hotovy", hotovy);
+      aktualizujStav();
+    });
+  });
+
+  // napovedy ke krokum
+  document.querySelectorAll(".napoveda-btn").forEach((tlacitko) => {
+    const napoveda = document.getElementById(tlacitko.getAttribute("aria-controls"));
+
+    tlacitko.addEventListener("click", () => {
+      const otevrit = tlacitko.getAttribute("aria-expanded") !== "true";
+      tlacitko.setAttribute("aria-expanded", otevrit);
+      tlacitko.textContent = otevrit ? "Skrýt nápovědu" : "Nápověda";
+      napoveda.hidden = !otevrit;
+    });
+  });
+
+  // vyzvy pro rychle
+  document.querySelectorAll(".vyzva-btn").forEach((tlacitko) => {
+    const text = document.getElementById(tlacitko.getAttribute("aria-controls"));
+
+    tlacitko.addEventListener("click", () => {
+      const otevrit = tlacitko.getAttribute("aria-expanded") !== "true";
+      tlacitko.setAttribute("aria-expanded", otevrit);
+      text.hidden = !otevrit;
+    });
   });
 });
 

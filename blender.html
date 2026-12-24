@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="./images/favicon.png" type="image/png">
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="stylesheet" href="./css/nav.css">
+    <script src="./scripts/menu.js" defer></script>
     <link rel="stylesheet" href="./css/blender.css">
     
     <title>BlendIt</title>
@@ -23,48 +24,63 @@
 
 <body>
     <header class="header">
-        <a href="./index.html" class="logo">
-            <img src="./images/header-home.png" width="150px" alt="logo">
-        </a>
-
-        <ul class="nav-ul">
-            <li><a href="./index.html">ÚVOD</a></li>
-            <li><a class="active" href="./blender.html">BLENDER</a></li>
-            <li><a href="tahak.html">PŘEHLED KLÁVESOVÝCH ZKRATEK</a></li>
-            <li>
-            <a href="#">LEKCE ⤵︎</a>
-            <ul class="dropdown">
-                <li><a  href="lekce1.html">LEKCE 1 - 3D PROSTŘEDÍ</a></li>
-                <li><a href="lekce2.html">LEKCE 2 - ZÁKLADNÍ TRANSFORMACE</a></li>
-                <li><a href="lekce3.html">LEKCE 3 - NOVÉ OBJEKTY</a></li>
-                <li><a href="lekce4.html">LEKCE 4 - ZÁKLADNÍ MODELOVÁNÍ</a></li>
-                <li><a href="lekce5.html">LEKCE 5 - BARVY PRO OBJEKTY</a></li>
-                <li><a href="lekce6.html">LEKCE 6 - KAMERA</a></li>
-                <li><a href="lekce7.html">LEKCE 7 - SVĚTLO</a></li>
-                <li><a href="lekce8.html">LEKCE 8 - RENDER</a></li>
+        <a href="./index.html" class="logo"><img src="./images/header-home.png" width="150" alt="BlendIt - domů"></a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menu">
+            <ul class="nav-ul">
+                <li><a href="./index.html">ÚVOD</a></li>
+                <li><a href="./blender.html" class="active" aria-current="page">BLENDER</a></li>
+                <li class="dropdown">
+                    <button type="button" class="dropdown-btn" aria-expanded="false" aria-controls="kurzy-menu">LEKCE</button>
+                    <div class="mega" id="kurzy-menu">
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Základy</p>
+                            <ul>
+                                <li><a href="./lekce0.html">Lekce 0 - Program Tour</a></li>
+                                <li><a href="./lekce1.html">Lekce 1 - 3D prostředí</a></li>
+                                <li><a href="./lekce2.html">Lekce 2 - Základní transformace</a></li>
+                                <li><a href="./lekce3.html">Lekce 3 - Nové objekty</a></li>
+                                <li><a href="./lekce4.html">Lekce 4 - Základní modelování</a></li>
+                                <li><a href="./lekce5.html">Lekce 5 - Barvy pro objekty</a></li>
+                                <li><a href="./lekce6.html">Lekce 6 - Kamera</a></li>
+                                <li><a href="./lekce7.html">Lekce 7 - Světlo</a></li>
+                                <li><a href="./lekce8.html">Lekce 8 - Render</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Pokročilejší</p>
+                            <ul>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 9 - Materiály</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 10 - Textury</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 11 - Animace</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="./o-projektu.html">O PROJEKTU</a></li>
             </ul>
-            </li>
-            <li><a href="./o-projektu.html">O PROJEKTU</a></li>
-        </ul>
-        </header>
+            <a href="./tahak.html" class="zacit">PŘEHLED ZKRATEK</a>
+        </nav>
+    </header>
     
     <main>
         <section class="hero">
-            <div class="left">
-                <h1>MODELOVACÍ PROGRAM BLENDER</h1>
-                <p>Blender je výkonný a zcela <b>zdarma dostupný program</b>, ve kterém můžeš tvořit vlastní 3D modely,
-                    animace nebo i celé digitální světy. Je oblíbený mezi profesionály a je skvělý pro herní tvorbu, filmovou tvorbu nebo digitální umění.
-                    <br><br>
-                    Stáhnout ho můžeš na: <a href="https://www.blender.org/download/">blender.org/download</a>
-                    <br><br>
-                    Odkaz na oficiální stránku Blenderu: <a href="https://www.blender.org/">blender.org</a>
-                </p>
+            <div class="obrazek-blok">
+                <img src="./img/blender-img.png" width="480" height="384" alt="Rozhraní Blenderu s 3D postavičkou" class="screen">
+                <div class="logo-model" id="model-container" aria-hidden="true"></div>
             </div>
-            <div class="right" id="model-container">
+
+            <div class="text">
+                <h1>CO JE TO <span>BLENDER</span>?</h1>
+                <p>Blender je bezplatný 3D modelovací software. Je to profesionální nástroj pro tvorbu 3D grafiky. Využívá se pro herní a filmovou tvorbu nebo digitální umění.</p>
+                <div class="buttons">
+                    <a href="https://www.blender.org/download/" class="button button-stahni">STÁHNI SI BLENDER <span aria-hidden="true">ˎˊ⋆</span></a>
+                    <a href="https://www.blender.org/" class="button button-obrys">OFICIÁLNÍ STRÁNKA BLENDER <span aria-hidden="true">: ̗̀➜</span></a>
+                </div>
             </div>
         </section>
-
-
     </main>
     
 

@@ -6,6 +6,7 @@
     <link rel="icon" href="./images/favicon.png" type="image/png">
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="stylesheet" href="./css/nav.css">
+    <script src="./scripts/menu.js" defer></script>
     <link rel="stylesheet" href="./css/lekce3.css">
 
     <title>BlendIt</title>
@@ -19,133 +20,264 @@
       }
     </script>
     <script src="./scripts/lekce3.js" type="module"></script>
+    <script src="./scripts/zoom.js" defer></script>
     <script src="./scripts/lampa.js" type="module"></script>
 
 </head>
 
 <body>
-       <header class="header">
-        <a href="./index.html" class="logo">
-            <img src="./images/header-home.png" width="150px" alt="logo">
-        </a>
-
-        <ul class="nav-ul">
-            <li><a href="./index.html">ÚVOD</a></li>
-            <li><a href="./blender.html">BLENDER</a></li>
-            <li><a href="tahak.html">PŘEHLED KLÁVESOVÝCH ZKRATEK</a></li>
-            <li>
-            <a href="#">LEKCE ⤵︎</a>
-            <ul class="dropdown">
-                <li><a href="lekce1.html">LEKCE 1 - 3D PROSTŘEDÍ</a></li>
-                <li><a href="lekce2.html">LEKCE 2 - ZÁKLADNÍ TRANSFORMACE</a></li>
-                <li><a class="active" href="lekce3.html">LEKCE 3 - NOVÉ OBJEKTY</a></li>
-                <li><a href="lekce4.html">LEKCE 4 - ZÁKLADNÍ MODELOVÁNÍ</a></li>
-                <li><a href="lekce5.html">LEKCE 5 - BARVY PRO OBJEKTY</a></li>
-                <li><a href="lekce6.html">LEKCE 6 - KAMERA</a></li>
-                <li><a href="lekce7.html">LEKCE 7 - SVĚTLO</a></li>
-                <li><a href="lekce8.html">LEKCE 8 - RENDER</a></li>
+    <header class="header">
+        <a href="./index.html" class="logo"><img src="./images/header-home.png" width="150" alt="BlendIt - domů"></a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menu">
+            <ul class="nav-ul">
+                <li><a href="./index.html">ÚVOD</a></li>
+                <li><a href="./blender.html">BLENDER</a></li>
+                <li class="dropdown">
+                    <button type="button" class="dropdown-btn active" aria-expanded="false" aria-controls="kurzy-menu">LEKCE</button>
+                    <div class="mega" id="kurzy-menu">
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Základy</p>
+                            <ul>
+                                <li><a href="./lekce0.html">Lekce 0 - Program Tour</a></li>
+                                <li><a href="./lekce1.html">Lekce 1 - 3D prostředí</a></li>
+                                <li><a href="./lekce2.html">Lekce 2 - Základní transformace</a></li>
+                                <li><a href="./lekce3.html" class="active" aria-current="page">Lekce 3 - Nové objekty</a></li>
+                                <li><a href="./lekce4.html">Lekce 4 - Základní modelování</a></li>
+                                <li><a href="./lekce5.html">Lekce 5 - Barvy pro objekty</a></li>
+                                <li><a href="./lekce6.html">Lekce 6 - Kamera</a></li>
+                                <li><a href="./lekce7.html">Lekce 7 - Světlo</a></li>
+                                <li><a href="./lekce8.html">Lekce 8 - Render</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Pokročilejší</p>
+                            <ul>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 9 - Materiály</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 10 - Textury</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 11 - Animace</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="./o-projektu.html">O PROJEKTU</a></li>
             </ul>
-            </li>
-            <li><a href="./o-projektu.html">O PROJEKTU</a></li>
-        </ul>
-        </header>
+            <a href="./tahak.html" class="zacit">PŘEHLED ZKRATEK</a>
+        </nav>
+    </header>
 
         <section class="hero">
             <div class="nadpis">
                 <h2>3. LEKCE - NOVÉ OBJEKTY</h2>
             </div>
             <div class="popis">
-                <img src="img/objekty.png" alt="objekty" width="350px">
+                <img src="img/objekty.png" alt="objekty" class="bez-zoomu">
             </div>
         </section>
 
         <main>
-            <section id="sekce" class="uvod">
+           <section id="sekce" class="uvod">
                 <div class="nadpis-sekce">
                     <h2> - ÚVOD</h2>
                 </div>
                 <div class="kontent">
-                    <p>V Blenderu je důležité umět přidávat a spravovat nové objekty, protože nám to umožní tvořit složitější scény, které přeci nejsou tvořeny pouhou kostku. Přidávání nových objektů je proto nedílnou součástí každého projektu.</p>
+                    <p>Scéna s jedinou kostkou by byla dost nudná. Aby šlo vymodelovat něco složitějšího, potřebuješ do scény přidávat nové objekty a umět je zase odstranit.</p>
+                    <p class="naucis">V téhle lekci se naučíš:</p>
+                    <ul class="naucis-seznam">
+                        <li>• přidat nový objekt,</li>
+                        <li>• poznat šest základních tvarů a vybrat ten správný,</li>
+                        <li>• z nich postavit svou první lampu.</li>
+                    </ul>
                 </div>
-           </section>  
+           </section>
 
            <section id="sekce" class="pridat">
                 <div class="nadpis-sekce">
-                    <h2> - JAK PŘIDAT NOVÝ OBJEKT A ZÁKLADNÍ TVARY (MESH)</h2>
+                    <h2> - JAK PŘIDAT NOVÝ OBJEKT</h2>
                 </div>
                 <div class="kontent">
-                    <p>Nový objekt do scény přidáme pomocí klávesové zkratky <kbd>Shift</kbd> + <kbd>A</kbd>.
-                        Tato zkratka otevře speciální menu <b>Add (Přidat)</b>, ve kterém nalezneme různé kategorie, jako jsou Světla, Kamery, Křivky a hlavně <b>Mesh (Síť).</b></p>
+                    <p>Postupuj následovně:</p>
+                    <ol>
+                        <li>Najeď myší nad 3D Viewport.</li>
+                        <li>Stiskni <kbd>Shift</kbd> + <kbd>A</kbd>. Otevře se menu <b>Add (Přidat)</b>.</li>
+                        <li>Vyber kategorii <b>Mesh (Síť)</b>, která obsahuje základní tvary.</li>
+                        <li>Klikni na tvar, který chceš přidat.</li>
+                    </ol>
+
                     <div class="obraz1">
-                      <img class="obrazek" src="./img/add-menu.png" alt="výchozí okno Blender" width="60%">  
-                      <p id="popisek-img">Add menu</p>
+                        <img class="obrazek" src="./img/add-menu.png" alt="Add menu v Blenderu">
+                        <p id="popisek-img">Add menu</p>
                     </div>
+
+                    <p class="tip"><b>TIP:</b> Vlevo dole ve 3D Viewportu se po přidání objeví malý panel s nastavením (třeba velikost). Když na něj klikneš, rozbalí se.</p>
                 </div>
-
-
-                <div class="mesh">
-                    <div class="nadpis-sekce">
-                        <h2> - KATEGORIE MESH</h2>
-                    </div>
-                    <div class="kontent-mesh">
-                        <div class="kontent" id="kontent-levo">
-                            <p>Nejvíce nás bude zajímat kategorie Mesh, protože obsahuje všechny <b>základní geometrické tvary</b>,
-                                které budeme potřebovat při modelování. Pro začátek se zaměřte na tyto nejpoužívanější:</p>
-                            <ul>
-                                <li><b>• Cube (Kostka):</b> Nejuniverzálnější tvar, který se ve scéně nachází i po spuštění Blenderu.</li>
-                                <li><b>• Plane (Plocha):</b> Dvourozměrný tvar, ideální pro podlahy a pozadí.</li>
-                                <li><b>• UV Sphere (Koule):</b> Kulatý objekt, používaný například na oči, hlavy nebo planety.</li>
-                                <li><b>• Cylinder (Válec):</b> Perfektní pro nohy, sloupy nebo kola.</li>
-                                <li><b>• Cone (Kužel):</b> Využijete ho například pro stínidla lamp nebo střechy.</li>
-                                <li><b>• Torus (Prstenec):</b> Tvar koblihy, který se dá využít pro pneumatiky auta.</li>
-                            </ul>  
-                            <p><br>Zkuste do scény přidávat jednotlivé geometrické tvary a zkoumejte jak vypadají. 
-                                Pokud se ti přidaný tvar nelíbí, můžeš ho odstranit tak, že na tvar klikneš levým tlačítkem myši <kbd>LMB</kbd> 
-                                a stiskneš klávesu <kbd>Del</kbd>, nebo klávesu <kbd>X</kbd> a následně potvrdíš odstranění.</p>
-                        </div>
-                   
-                        <div class="kontent-pravo">
-                            <img class="obrazek" src="./img/mesh-menu.png" alt="Mesh menu" id="mesh-menu">
-                            <p id="popisek-img">Mesh menu</p>
-                        </div>
-                    </div>
-                </div>
-           </section>  
-
-           <section id="sekce" class="prakticke-cviceni">
-            <div class="nadpis-sekce">
-                <h2> - PRAKTICKÉ CVIČENÍ: MODELOVÁNÍ LAMPY</h2>
-            </div>
-            <div id="kontent-cviceni" class="kontent">
-                <div class="popis-cviceni">
-                    <p>Cílem tohoto cvičení je vytvořit jednoduchou lampu (podobnou jako můžeme vidět napravo). 
-                        Tato úloha procvičí všechny dovednosti z této i předchozích lekcí.</p><br>
-                    <p><b>POSTUP:</b></p>
-                    <ul>
-                        <li><b><div class="nadpis-postupu">• Krok 1 - Tělo Lampy</div></b>Přidej do scény nový <b>Cylinder</b> (<kbd>Shift</kbd> + <kbd>A</kbd> ➡ Mesh ➡ Cylinder). <br>Pomocí kláves <kbd>S</kbd> + <kbd>X</kbd>, <kbd>Y</kbd> nebo <kbd>Z</kbd> uprav jeho velikost, aby tvořil tenkou nohu lampy.</li>
-                        <li><b><div class="nadpis-postupu">• Krok 2 - Podstavec</div></b>Přidej další <b>Cylinder</b> a uprav jeho velikost, aby fungoval jako podstavec.<br> Poté ho přesuň pomocí kláves <kbd>G</kbd> + <kbd>X</kbd>, <kbd>Y</kbd> nebo <kbd>Z</kbd> na spodek lampy.</li>
-                        <li><b><div class="nadpis-postupu">• Krok 3 - Žarovka</div></b>Přidej <b>UV Sphere (<kbd>Shift</kbd> + <kbd>A</kbd> ➡ Mesh ➡ UV Sphere)</b>. <br>Uprav její velikost a umísti ji na vrchní část nohy lampy, aby fungovala jako žárovka.</li>
-                        <li><b><div class="nadpis-postupu">• Krok 4 - Stínidlo</div></b>Přidej <b>Cone (kužel)</b>. Uprav jeho velikost a přesuň jej na vrchol lampy.</li>
-                    </ul><br>
-                    <p>Pokud ti po těchto čtyřech krocích vznikla lampa, dobrá práce!</p>
-                </div>
-                <div id="lampa" class="lampa">
-
-                </div>
-
-            </div>
            </section>
 
-            <section id="sekce" class="shrnuti">
+           <section id="sekce" class="tvary">
+                <div class="nadpis-sekce">
+                    <h2> - ZÁKLADNÍ TVARY (MESH)</h2>
+                </div>
+                <div class="kontent">
+                    <p>Většina modelů se skládá z několika jednoduchých tvarů. Pro začátek se zaměř na těchto šest:</p>
+
+                    <div class="tvary-seznam">
+                        <div class="tvar">
+                            <div class="tvar-ikona">
+                                <img src="./images/mesh-ikony/cube.svg" alt="" class="bez-zoomu">
+                            </div>
+                            <p><b>Cube (Kostka)</b><br>Nejuniverzálnější tvar. Najdeš ho ve scéně hned po spuštění Blenderu. <b>Hodí se na:</b> základ domů, krabic, stolů a skříní.</p>
+                        </div>
+                        <div class="tvar">
+                            <div class="tvar-ikona">
+                                <img src="./images/mesh-ikony/plane.svg" alt="" class="bez-zoomu">
+                            </div>
+                            <p><b>Plane (Plocha)</b><br>Plochý dvourozměrný tvar bez tloušťky. <b>Hodí se na:</b> podlahy, stěny a pozadí scény.</p>
+                        </div>
+                        <div class="tvar">
+                            <div class="tvar-ikona">
+                                <img src="./images/mesh-ikony/uvsphere.svg" alt="" class="bez-zoomu">
+                            </div>
+                            <p><b>UV Sphere (Koule)</b><br>Kulatý objekt s hladkým povrchem. <b>Hodí se na:</b> oči, hlavy, míče nebo planety.</p>
+                        </div>
+                        <div class="tvar">
+                            <div class="tvar-ikona">
+                                <img src="./images/mesh-ikony/cylinder.svg" alt="" class="bez-zoomu">
+                            </div>
+                            <p><b>Cylinder (Válec)</b><br>Válec s rovnými podstavami. <b>Hodí se na:</b> nohy, sloupy nebo kola.</p>
+                        </div>
+                        <div class="tvar">
+                            <div class="tvar-ikona">
+                                <img src="./images/mesh-ikony/cone.svg" alt="" class="bez-zoomu">
+                            </div>
+                            <p><b>Cone (Kužel)</b><br>Kužel se špičkou nahoře. <b>Hodí se na:</b> stínidla lamp, střechy nebo špičaté klobouky.</p>
+                        </div>
+                        <div class="tvar">
+                            <div class="tvar-ikona">
+                                <img src="./images/mesh-ikony/torus.svg" alt="" class="bez-zoomu">
+                            </div>
+                            <p><b>Torus (Prstenec)</b><br>Tvar koblihy s dírou uprostřed. <b>Hodí se na:</b> pneumatiky, prsteny a samozřejmě koblihy.</p>
+                        </div>
+                    </div>
+
+                    <p class="tip"><b>TIP:</b> Tvar, který se ti nelíbí, odstraníš tak, že na něj klikneš <kbd>LMB</kbd> a stiskneš <kbd>Del</kbd>, nebo <kbd>X</kbd> a odstranění potvrdíš.</p>
+                </div>
+           </section>
+
+           <section id="sekce" class="prakticke-cviceni">
+                <div class="nadpis-sekce">
+                    <h2> - PRAKTICKÉ CVIČENÍ: MODELOVÁNÍ LAMPY</h2>
+                </div>
+                <div class="kontent">
+                    <p>Vymodeluješ jednoduchou lampu z hotových tvarů. Procvičíš zkratky z této i předchozích lekcí. Splněný krok odklikni, a když si nevíš rady, rozbal <b>Nápovědu</b>.</p>
+
+                    <div class="cviceni">
+                        <div class="kroky">
+                            <div class="krok">
+                                <button type="button" class="krok-check" aria-pressed="false" aria-label="Krok 1 hotový"></button>
+                                <div class="krok-obsah">
+                                    <h3 class="krok-nadpis">Krok 1 - Tělo lampy</h3>
+                                    <p>Přidej nový <b>Cylinder</b> (<kbd>Shift</kbd> + <kbd>A</kbd> ➡ Mesh ➡ Cylinder). Zúži ho, aby tvořil tenkou nohu lampy.</p>
+                                    <button type="button" class="napoveda-btn" aria-expanded="false" aria-controls="napoveda-1">Nápověda</button>
+                                    <div class="napoveda" id="napoveda-1" hidden>
+                                        <p>Stiskni <kbd>S</kbd> a táhni myší. Po zmenšení zmáčkni <kbd>S</kbd> + <kbd>Y</kbd> a vytáhni tvar do požadované výšky.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="krok">
+                                <button type="button" class="krok-check" aria-pressed="false" aria-label="Krok 2 hotový"></button>
+                                <div class="krok-obsah">
+                                    <h3 class="krok-nadpis">Krok 2 - Podstavec</h3>
+                                    <p>Přidej další <b>Cylinder</b>. Zploštěním z něj udělej podstavec a přesuň ho na spodek lampy.</p>
+                                    <button type="button" class="napoveda-btn" aria-expanded="false" aria-controls="napoveda-2">Nápověda</button>
+                                    <div class="napoveda" id="napoveda-2" hidden>
+                                        <p>Nový válec se objeví uprostřed, přes nohu lampy. To je v pořádku. Stiskni <kbd>S</kbd>, <kbd>Z</kbd> a stáhni ho do ploška. Pak <kbd>G</kbd>, <kbd>Z</kbd> a posuň ho dolů.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="krok">
+                                <button type="button" class="krok-check" aria-pressed="false" aria-label="Krok 3 hotový"></button>
+                                <div class="krok-obsah">
+                                    <h3 class="krok-nadpis">Krok 3 - Žárovka</h3>
+                                    <p>Přidej <b>UV Sphere</b>. Zmenši ji a umísti na vrchní část nohy lampy.</p>
+                                    <button type="button" class="napoveda-btn" aria-expanded="false" aria-controls="napoveda-3">Nápověda</button>
+                                    <div class="napoveda" id="napoveda-3" hidden>
+                                        <p>Zmenšíš ji klávesou <kbd>S</kbd>. Jestli je koule opravdu nahoře, ověříš pohledem zepředu: <kbd>1</kbd> na numerické klávesnici (nebo na řádku s čísly, když máš zapnutou emulaci numpadu z lekce 0).</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="krok">
+                                <button type="button" class="krok-check" aria-pressed="false" aria-label="Krok 4 hotový"></button>
+                                <div class="krok-obsah">
+                                    <h3 class="krok-nadpis">Krok 4 - Stínidlo</h3>
+                                    <p>Přidej <b>Cone</b>. Rozšiř ho a přesuň na vrchol lampy.</p>
+                                    <button type="button" class="napoveda-btn" aria-expanded="false" aria-controls="napoveda-4">Nápověda</button>
+                                    <div class="napoveda" id="napoveda-4" hidden>
+                                        <p>Kužel je ve výchozím stavu špičkou nahoru, což je pro stínidlo správně. Rozšíříš ho pomocí <kbd>S</kbd> a posuneš pomocí <kbd>G</kbd>, <kbd>Z</kbd>.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p id="kroky-stav" class="kroky-stav" aria-live="polite">0 ze 4 kroků hotovo</p>
+                        </div>
+
+                        <div class="lampa-obal">
+                            <div id="lampa" class="lampa"></div>
+                            <p id="popisek-img">Takhle má lampa vypadat.</p>
+                        </div>
+                    </div>
+                </div>
+           </section>
+
+           <section id="sekce" class="vyzva">
+                <div class="nadpis-sekce">
+                    <h2> - VÝZVA PRO RYCHLÉ</h2>
+                </div>
+                <div class="kontent">
+                    <p>Máš lampu hotovou dřív než ostatní? Vyber si, co přidáš. Je to dobrovolné, nápověda je schovaná.</p>
+
+                    <div class="vyzvy">
+                        <div class="vyzva-polozka">
+                            <button type="button" class="vyzva-btn" aria-expanded="false" aria-controls="vyzva-1">
+                                <span class="hvezdy" aria-label="1 hvězda">★</span>
+                                <span class="vyzva-nazev">Postav ke lampě stolek</span>
+                                <span class="vyzva-sipka" aria-hidden="true">▼</span>
+                            </button>
+                            <div class="vyzva-text" id="vyzva-1" hidden>
+                                <p>Deska stolu je zploštělá <b>Cube</b> a nohy jsou čtyři tenké <b>Cylindery</b>. Lampu pak postav na desku.</p>
+                            </div>
+                        </div>
+
+                        <div class="vyzva-polozka">
+                            <button type="button" class="vyzva-btn" aria-expanded="false" aria-controls="vyzva-2">
+                                <span class="hvezdy" aria-label="2 hvězdy">★★</span>
+                                <span class="vyzva-nazev">Postav sněhuláka</span>
+                                <span class="vyzva-sipka" aria-hidden="true">▼</span>
+                            </button>
+                            <div class="vyzva-text" id="vyzva-2" hidden>
+                                <p>Použij tři <b>UV Sphere</b> různé velikosti nad sebou, <b>Cone</b> jako nos a dva <b>Cylindery</b> jako klobouk: široký plochý a nad ním užší a vyšší. Nos natočíš klávesou <kbd>R</kbd>, <kbd>X</kbd> a napsáním 90. Míří-li špičkou dozadu, zkus -90.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+           </section>
+
+           <section id="sekce" class="shrnuti">
                 <div class="nadpis-sekce">
                     <h2> - SHRNUTÍ LEKCE</h2>
                 </div>
                 <div class="kontent-shrnuti">
                     <ul>
-                        <li>• Nové objekty přidáš pomocí kláves <kbd>Shift</kbd> + <kbd>A</kbd>.</li>
-                        <li>• Nejčastěji se používají základní <b>Mesh tvary</b> (kostka, koule, válec, kužel…).</li>
+                        <li>• Nové objekty přidáš pomocí <kbd>Shift</kbd> + <kbd>A</kbd>.</li>
+                        <li>• Nejčastěji se používají základní <b>Mesh tvary</b>: kostka, plocha, koule, válec, kužel a prstenec.</li>
+                        <li>• Nepovedený objekt odstraníš klávesou <kbd>X</kbd>, krok zpět je <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</li>
+                        <li>• Složitější věci se dají poskládat z jednoduchých tvarů. Přesně tak vznikla tvoje lampa.</li>
                     </ul>
-                    <p>Tyto zkratky se v Blenderu používají neustále. Pokud si je zvládneš zapamatovat, jsi na dobré cestě k úspěchu.</p>
+                    <p>Tyhle zkratky se v Blenderu používají neustále. Pokud si je zapamatuješ, jsi na dobré cestě k úspěchu.</p>
                 </div>
            </section>
 

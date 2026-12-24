@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap');
 
 @font-face {
   font-family: 'MujFont';
@@ -14,6 +14,13 @@
   --blue: #9EB6D0;
   --yellow: #EFDA8B;
   --grey: #535B73;
+
+  --font-text: 'Lexend', sans-serif;
+}
+
+::selection {
+  background-color: var(--yellow);
+  color: var(--primary);
 }
 
 *,
@@ -32,7 +39,7 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--primary);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--font-text);
   line-height: 1.5;
 }
 
@@ -89,7 +96,7 @@ h3 {
   list-style-type: disc;
 
   font-size: clamp(16px, 2.2vw, 18px);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   color: var(--primary);
   line-height: 1.6;
@@ -207,8 +214,36 @@ footer h6 {
   }
 }
 
+/* tlacitko tisk - stejny styl jako na uvodu */
+.tisk {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 5vw, 42px);
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: clamp(18px, 2vw, 24px);
+  padding: 6px 12px;
+
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+
+  font-family: 'MujFont', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+
+  color: var(--primary);
+  background-color: var(--yellow);
+}
+
 @media print {
-  header {
+  header,
+  .tisk {
     display: none !important;
   }
 

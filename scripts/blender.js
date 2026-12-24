@@ -15,7 +15,7 @@ container.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 2000);
-camera.position.set(0.1, 0, 3);
+camera.position.set(0.1, 0, 3.8);
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.7));
 const dir = new THREE.DirectionalLight(0xffffff, 1.0);
@@ -38,6 +38,7 @@ window.addEventListener('resize', onWindowResize);
 
 
 let loadedModel;
+let zakladY = 0;
 const loader = new GLTFLoader();
 loader.load(
     "./assets/blender-logo.glb",
@@ -50,6 +51,7 @@ loader.load(
         const box = new THREE.Box3().setFromObject(loadedModel);
         const center = box.getCenter(new THREE.Vector3());
         loadedModel.position.sub(center);
+        zakladY = loadedModel.position.y;
 
         animate();
     },
@@ -64,8 +66,8 @@ function animate() {
     const elapsedTime = clock.getElapsedTime();
 
     if (loadedModel) {
-        loadedModel.position.y = Math.sin(elapsedTime * 3) * 0.04; 
-        loadedModel.rotation.y = Math.sin(elapsedTime * 1.5) * 0.1; 
+        loadedModel.position.y = zakladY + Math.sin(elapsedTime * 1.2) * 0.015;
+        loadedModel.rotation.y = Math.sin(elapsedTime * 0.8) * 0.04;
     }
 
     renderer.render(scene, camera);

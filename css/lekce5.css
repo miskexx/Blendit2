@@ -85,7 +85,7 @@ main {
   padding-left: 22px;
 
   font-size: clamp(16px, 2vw, 18px);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   color: var(--primary);
   line-height: 1.6;
@@ -108,7 +108,7 @@ main {
   list-style: none;
 
   font-size: clamp(16px, 2vw, 18px);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   color: var(--primary);
   line-height: 1.6;
@@ -274,4 +274,34 @@ main {
   .kontent ol {
     font-size: 15px;
   }
+}
+
+/* vlnka hero */
+.popis {
+  --vlnka: clamp(24px, 4vw, 50px);
+  --mezera: clamp(5px, 1vw, 5px);
+  position: relative;
+
+  height: auto;
+  min-height: 0;
+
+  padding-top: var(--mezera);
+  padding-bottom: calc(var(--mezera) + var(--vlnka));
+
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(100% - 3px),
+    #F5EFE6 calc(100% - 3px)
+  );
+}
+
+.popis::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--vlnka);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,10 C480,10 960,70 1440,70 L1440,80 L0,80 Z' fill='%23F5EFE6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }

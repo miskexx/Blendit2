@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/nav.css">
+    <script src="./scripts/menu.js" defer></script>
+    <link rel="stylesheet" href="./css/lekce0.css">
+
+    <title>BlendIt</title>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="./scripts/lekce0.js" type="module"></script>
+    <script src="./scripts/zoom.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <a href="./index.html" class="logo"><img src="./images/header-home.png" width="150" alt="BlendIt - domů"></a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menu">
+            <ul class="nav-ul">
+                <li><a href="./index.html">ÚVOD</a></li>
+                <li><a href="./blender.html">BLENDER</a></li>
+                <li class="dropdown">
+                    <button type="button" class="dropdown-btn active" aria-expanded="false" aria-controls="kurzy-menu">LEKCE</button>
+                    <div class="mega" id="kurzy-menu">
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Základy</p>
+                            <ul>
+                                <li><a href="./lekce0.html" class="active" aria-current="page">Lekce 0 - Program Tour</a></li>
+                                <li><a href="./lekce1.html">Lekce 1 - 3D prostředí</a></li>
+                                <li><a href="./lekce2.html">Lekce 2 - Základní transformace</a></li>
+                                <li><a href="./lekce3.html">Lekce 3 - Nové objekty</a></li>
+                                <li><a href="./lekce4.html">Lekce 4 - Základní modelování</a></li>
+                                <li><a href="./lekce5.html">Lekce 5 - Barvy pro objekty</a></li>
+                                <li><a href="./lekce6.html">Lekce 6 - Kamera</a></li>
+                                <li><a href="./lekce7.html">Lekce 7 - Světlo</a></li>
+                                <li><a href="./lekce8.html">Lekce 8 - Render</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Pokročilejší</p>
+                            <ul>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 9 - Materiály</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 10 - Textury</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 11 - Animace</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="./o-projektu.html">O PROJEKTU</a></li>
+            </ul>
+            <a href="./tahak.html" class="zacit">PŘEHLED ZKRATEK</a>
+        </nav>
+    </header>
+
+        <section class="hero">
+            <div class="nadpis">
+                <h2>0. LEKCE - PROGRAM TOUR</h2>
+            </div>
+            <div class="popis">
+                <div id="model-container">
+
+                </div>
+            </div>
+        </section>
+
+        <main>
+           <section id="sekce" class="uvod">
+            <div class="nadpis-sekce">
+                <h2> - ÚVOD</h2>
+            </div>
+            <div class="kontent">
+                <p>Než se pustíme do samotného modelování, projdeme si společně prostředí programu Blender.
+                    Ukážeme si, z jakých částí se jeho okno skládá, k čemu slouží jednotlivé panely a kde najdeme nástroje,
+                    které budeme v dalších lekcích používat. Díky tomu se v programu budeme lépe orientovat a práce v něm pro nás bude mnohem snazší.</p>
+            </div>
+           </section>
+
+           <section id="sekce" class="uvodni-obrazovka">
+                <div class="nadpis-sekce">
+                    <h2> - ÚVODNÍ OBRAZOVKA</h2>
+                </div>
+                <div class="kontent-splash">
+                    <div class="kontent" id="kontent-levo">
+                        <p>Když Blender poprvé otevřeš, přivítá tě okno s obrázkem (splash screen). Nelekej se, není to nic důležitého.
+                            Klikni kamkoli mimo něj nebo stiskni <kbd>Esc</kbd> a dostaneš se do samotného programu.</p>
+                    </div>
+
+                    <div class="kontent-pravo">
+                        <img class="obrazek" src="./img/splashscreen.png" alt="splash screen" id="splashscreen">
+                        <p id="popisek-img">Splashscreen</p>
+                    </div>
+                </div>
+           </section>
+
+           <section id="sekce" class="mapa-blenderu">
+                <div class="nadpis-sekce">
+                    <h2> - MAPA BLENDERU</h2>
+                </div>
+                <div class="kontent">
+                    <p>Program je rozdělený do několika oken a každé má svůj úkol. Klikni na číslo v obrázku a zvýrazní se popis.</p>
+
+                    <div class="mapa">
+                        <div class="mapa-obraz">
+                            <img class="mapa-img" src="./img/blender-map.png" alt="výchozí rozložení Blenderu">
+                            <button type="button" class="mapa-cislo" data-okno="1" aria-pressed="false">1</button>
+                            <button type="button" class="mapa-cislo" data-okno="2" aria-pressed="false">2</button>
+                            <button type="button" class="mapa-cislo" data-okno="3" aria-pressed="false">3</button>
+                            <button type="button" class="mapa-cislo" data-okno="4" aria-pressed="false">4</button>
+                            <button type="button" class="mapa-cislo" data-okno="5" aria-pressed="false">5</button>
+                            <button type="button" class="mapa-cislo" data-okno="6" aria-pressed="false">6</button>
+                        </div>
+                        <p id="popisek-img">Blender 5.2, výchozí rozložení</p>
+                    </div>
+
+                    <div class="mapa-seznam">
+                        <div class="okno" id="okno-1">
+                            <div class="okno-hlavicka">
+                                <span class="okno-cislo">1</span>
+                                <h3 class="okno-nazev">3D Viewport</h3>
+                            </div>
+                            <div class="okno-popis">
+                                <p>Největší okno uprostřed a hlavní část Blenderu. Tady vidíš svou scénu a budeš zde trávit většinu času. Jak se v něm pohybovat a otáčet pohled, se dozvíš v lekci 1.</p>
+                            </div>
+                        </div>
+
+                        <div class="okno" id="okno-2">
+                            <div class="okno-hlavicka">
+                                <span class="okno-cislo">2</span>
+                                <h3 class="okno-nazev">Toolbar (panel nástrojů)</h3>
+                            </div>
+                            <div class="okno-popis">
+                                <p>Svislý panel vlevo s nástroji: výběr, posun, rotace, měřítko. Všechno jde i klávesovými zkratkami, které jsou rychlejší. Ukážeme si je v lekci 2.</p>
+                                <p><b>TIP:</b> Zmizel ti panel? Stiskni <kbd>T</kbd> a zase se objeví.</p>
+                            </div>
+                        </div>
+
+                        <div class="okno" id="okno-3">
+                            <div class="okno-hlavicka">
+                                <span class="okno-cislo">3</span>
+                                <h3 class="okno-nazev">Outliner (přehled scény)</h3>
+                            </div>
+                            <div class="okno-popis">
+                                <p>Seznam všeho, co je ve scéně. Objekty jsou seskupené do kolekcí (Collections), které fungují jako složky. Oko skryje objekt v pohledu a ikona kamery ho vyřadí z finálního renderu.</p>
+                                <p><b>TIP:</b> Objekt existuje, ale nevidíš ho? Zkontroluj oko v Outlineru. Klávesa <kbd>H</kbd> objekt skryje, <kbd>Alt</kbd> + <kbd>H</kbd> ho ukáže.</p>
+                            </div>
+                        </div>
+
+                        <div class="okno" id="okno-4">
+                            <div class="okno-hlavicka">
+                                <span class="okno-cislo">4</span>
+                                <h3 class="okno-nazev">Properties (vlastnosti)</h3>
+                            </div>
+                            <div class="okno-popis">
+                                <p>Okno vpravo dole, kde se nastavují vlastnosti vybraného objektu. Vlevo od něj je sloupec ikon a každá otevře jednu kartu. Na obrázku je otevřena karta Object s polohou (Location), natočením (Rotation) a velikostí (Scale).</p>
+                            </div>
+                        </div>
+
+                        <div class="okno" id="okno-5">
+                            <div class="okno-hlavicka">
+                                <span class="okno-cislo">5</span>
+                                <h3 class="okno-nazev">Timeline (časová osa)</h3>
+                            </div>
+                            <div class="okno-popis">
+                                <p>Dolní lišta, která se používá až později při animaci. Při modelování ji potřebovat nebudeš.</p>
+                            </div>
+                        </div>
+
+                        <div class="okno" id="okno-6">
+                            <div class="okno-hlavicka">
+                                <span class="okno-cislo">6</span>
+                                <h3 class="okno-nazev">Horní lišta (menu a pracovní prostory)</h3>
+                            </div>
+                            <div class="okno-popis">
+                                <p>Vlevo jsou menu, ze kterých se ovládá celý program (File, Edit, Render, Window, Help). Uprostřed jsou záložky pracovních prostorů (Workspaces): každá je jen jiné rozložení oken pro jiný druh práce, scéna se přitom nemění. Zatím budeme pracovat v okně Layout.</p>
+                                <p><b>TIP:</b> Změnilo se ti celé rozložení? Klikni na záložku Layout.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+           </section>
+
+           <section id="sekce" class="zpusoby-zobrazeni">
+                <div class="nadpis-sekce">
+                    <h2> - ZPŮSOBY ZOBRAZENÍ</h2>
+                </div>
+                <div class="kontent">
+                    <p>V pravém horním rohu 3D Viewportu jsou čtyři kulaté ikony. Mění, jak Blender scénu vykresluje na obrazovce.
+                        Samotný model se tím nijak nemění, jen se na něj díváš jinak.</p>
+
+                    <div class="zobrazeni">
+                        <div class="zobrazeni-polozka">
+                            <div class="zobrazeni-ikona ikona-wire" aria-hidden="true"></div>
+                            <h3>Wireframe <span>(drátěný model)</span></h3>
+                            <p>Vidíš jen hrany, plochy jsou průhledné. Hodí se, když potřebuješ vidět skrz objekt.</p>
+                        </div>
+                        <div class="zobrazeni-polozka">
+                            <div class="zobrazeni-ikona ikona-solid" aria-hidden="true"></div>
+                            <h3>Solid <span>(plný)</span></h3>
+                            <p>Základní zobrazení, ve kterém Blender startuje. Je rychlé a přehledné, modelovat budeš většinou tady.</p>
+                        </div>
+                        <div class="zobrazeni-polozka">
+                            <div class="zobrazeni-ikona ikona-texture" aria-hidden="true"></div>
+                            <h3>Material Preview <span>(náhled materiálu)</span></h3>
+                            <p>Ukáže barvy a povrchy materiálů. Světlo je tu ale univerzální, světla ze scény se ještě neprojeví.</p>
+                        </div>
+                        <div class="zobrazeni-polozka">
+                            <div class="zobrazeni-ikona ikona-rendered" aria-hidden="true"></div>
+                            <h3>Rendered <span>(vykreslené)</span></h3>
+                            <p>Ukáže scénu tak, jak bude vypadat na výsledném obrázku, včetně světel a stínů. Je nejpomalejší.</p>
+                        </div>
+                    </div>
+
+                    <p class="tip"><b>TIP:</b> Mezi zobrazeními můžeš přepínat i klávesou <kbd>Z</kbd>, která otevře kruhové menu s volbou.</p>
+                </div>
+           </section>
+
+           <section id="sekce" class="tipy-ztraceni">
+                <div class="nadpis-sekce">
+                    <h2> - TIPY, KDYŽ SE ZTRATÍŠ</h2>
+                </div>
+                <div class="kontent">
+                    <p>V Blenderu se každý někdy ztratí. Tyhle věci ti pomůžou vrátit se zpátky:</p>
+
+                    <div class="tipy">
+                        <div class="tip-karta">
+                            <h3>Krok zpět</h3>
+                            <p><span class="zkratka"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span> vrátí poslední změnu.</p>
+                        </div>
+                        <div class="tip-karta">
+                            <h3>Změnilo se rozložení oken?</h3>
+                            <p>Klikni nahoře na záložku Layout.</p>
+                        </div>
+                        <div class="tip-karta">
+                            <h3>Chceš začít znovu?</h3>
+                            <p>Zvol File ➜ New.</p>
+                        </div>
+                        <div class="tip-karta">
+                            <h3>Ukládej průběžně</h3>
+                            <p><span class="zkratka"><kbd>Ctrl</kbd> + <kbd>S</kbd>.</span> Blender za tebe soubor neuloží.</p>
+                        </div>
+                        <div class="tip-karta">
+                            <h3>Nemáš numerickou klávesnici?</h3>
+                            <p>Edit ➜ Preferences ➜ Input ➜ Emulate Numpad.</p>
+                        </div>
+                        <div class="tipy-myval">
+                            <img src="./img/racoon-left.png" width="1920" height="1080" alt="" loading="lazy" class="bez-zoomu">
+                        </div>
+                    </div>
+                </div>
+           </section>
+
+           <section id="sekce" class="vyzkousej">
+                <div class="nadpis-sekce">
+                    <h2> - VYZKOUŠEJ SI</h2>
+                </div>
+                <div class="kontent">
+                    <p>Otevři Blender a zkus si, jak se v něm pohybovat. Splněný úkol odklikni.</p>
+
+                    <div class="ukoly">
+                        <label class="ukol">
+                            <input type="checkbox">
+                            <span class="ukol-box"></span>
+                            <span>Přepni zobrazení na Wireframe a zase zpět na Solid.</span>
+                        </label>
+                        <label class="ukol">
+                            <input type="checkbox">
+                            <span class="ukol-box"></span>
+                            <span>Klikni na kostku, skryj ji klávesou <kbd>H</kbd> a pak ji vrať pomocí <kbd>Alt</kbd> + <kbd>H</kbd>.</span>
+                        </label>
+                        <label class="ukol">
+                            <input type="checkbox">
+                            <span class="ukol-box"></span>
+                            <span>Klikni nahoře na záložku Modeling a pak se vrať na Layout.</span>
+                        </label>
+                        <label class="ukol">
+                            <input type="checkbox">
+                            <span class="ukol-box"></span>
+                            <span>Stiskni <kbd>Ctrl</kbd> + <kbd>Z</kbd> a podívej se, co se stalo.</span>
+                        </label>
+                    </div>
+
+                    <p class="ukoly-stav"><span id="ukoly-hotovo">0</span> z 4 hotovo</p>
+                </div>
+           </section>
+
+           <section id="sekce" class="shrnuti">
+                <div class="nadpis-sekce">
+                    <h2> - SHRNUTÍ LEKCE</h2>
+                </div>
+                <div class="kontent-shrnuti">
+                    <ul>
+                        <li>• Nejdůležitější jsou tři okna: <b>3D Viewport</b> (pracovní plocha), <b>Outliner</b> (seznam objektů) a <b>Properties</b> (vlastnosti).</li>
+                        <li>• Způsob zobrazení přepneš ikonami vpravo nahoře nebo klávesou <kbd>Z</kbd>. Modelovat budeš většinou v režimu <b>Solid</b>.</li>
+                        <li>• Když se ztratíš, pomůže <kbd>Ctrl</kbd> + <kbd>Z</kbd> a záložka <b>Layout</b>. A nezapomínej ukládat přes <kbd>Ctrl</kbd> + <kbd>S</kbd>.</li>
+                    </ul>
+                </div>
+           </section>
+
+            <section class="move">
+                <p></p>
+                <p class="center">0</p>
+                <a href="lekce1.html">Následující lekce ></a>
+            </section>
+
+        </main>
+
+    <footer>
+        <h6>© Michaela Fenclová</h6>
+    </footer>
+</body>
+</html>

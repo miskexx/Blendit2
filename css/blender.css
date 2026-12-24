@@ -6,58 +6,44 @@ body {
 }
 
 main {
-  width: min(94%, 1200px);
+  width: min(94%, 1300px);
   margin: auto;
 
   flex: 1;
   display: flex;
-}
-
-a {
-  color: var(--orange);
+  align-items: center;
 }
 
 .hero {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 460px) auto;
   justify-content: space-between;
   align-items: center;
-  gap: clamp(20px, 4vw, 56px);
+  gap: clamp(80px, 11vw, 170px);
 
   width: 100%;
-  min-height: 0;
-  padding: clamp(12px, 3vh, 36px) 0;
+  padding: clamp(24px, 5vh, 64px) clamp(0px, 4vw, 64px) clamp(48px, 8vh, 96px);
 }
 
-.left {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(14px, 2.5vh, 26px);
-
-  flex: 1 1 520px;
-  max-width: 780px;
-
-  padding: 10px;
-  margin: 0;
-}
-
-.left h1 {
-  font-size: clamp(32px, 4.6vw, 58px);
-  line-height: 1.05;
-}
-
-.left p {
-  max-width: 760px;
-  font-size: clamp(15px, 1.35vw, 18px);
-  line-height: 1.5;
-}
-
-.right {
-  flex: 1 1 340px;
-  max-width: 500px;
+/* screenshot s logem pres roh */
+.obrazek-blok {
+  position: relative;
   width: 100%;
-  height: clamp(240px, 30vw, 360px);
+  max-width: 460px;
+}
+
+.screen {
+  display: block;
+  width: 100%;
+}
+
+.logo-model {
+  position: absolute;
+  right: -18%;
+  bottom: -22%;
+
+  width: 48%;
+  aspect-ratio: 1;
 }
 
 #model-container canvas {
@@ -66,124 +52,162 @@ a {
   display: block;
 }
 
-@media (max-height: 760px) and (min-width: 901px) {
-  .hero {
-    padding: 8px 0;
-    gap: 28px;
-  }
-
-  .left {
-    gap: 12px;
-  }
-
-  .left h1 {
-    font-size: clamp(30px, 4vw, 48px);
-  }
-
-  .left p {
-    font-size: 15px;
-    line-height: 1.42;
-  }
-
-  .right {
-    height: clamp(220px, 28vw, 320px);
-  }
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
 }
 
-@media (max-height: 650px) and (min-width: 901px) {
-  .left h1 {
-    font-size: clamp(28px, 3.5vw, 42px);
-  }
+/* stejne jako na titulni strane */
+.text h1 {
+  font-size: clamp(32px, 3.2vw, 56px);
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+}
 
-  .left p {
-    font-size: 14px;
-    line-height: 1.35;
-  }
+.text h1 span {
+  color: var(--orange);
+}
 
-  .right {
-    height: 260px;
-  }
+.text p {
+  max-width: 40ch;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 24px;
+}
+
+a.button {
+  min-height: 56px;
+  padding: 0 32px;
+
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  border-radius: 30px;
+
+  font-family: 'MujFont', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  transition: background-color 0.3s;
+}
+
+a.button span {
+  font-family: var(--font-text);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.button-stahni {
+  border: 2px solid var(--orange);
+  background-color: var(--yellow);
+}
+
+.button-stahni:hover {
+  background-color: var(--orange);
+}
+
+.button-obrys {
+  border: 2px solid var(--primary);
+}
+
+.button-obrys:hover {
+  background-color: var(--yellow);
+}
+
+a.button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
 }
 
 @media (max-width: 900px) {
-  body {
-    min-height: 100vh;
-  }
-
-  main {
-    flex: initial;
-    display: block;
-  }
-
   .hero {
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-
-    min-height: auto;
-    padding: 40px 0;
+    grid-template-columns: 1fr;
+    gap: 72px;
+    padding-inline: 0;
   }
 
-  .left {
+  .obrazek-blok {
+    justify-self: center;
+    width: 86%;
+  }
+
+  .logo-model {
+    right: -16%;
+  }
+
+  .text {
     align-items: center;
-    width: 100%;
-    max-width: 100%;
-    padding: 10px;
+    text-align: center;
   }
 
-  .left h1 {
-    font-size: clamp(38px, 10vw, 58px);
-  }
-
-  .left p {
-    max-width: 720px;
-  }
-
-  .right {
-    max-width: 100%;
-    height: 350px;
+  .buttons {
+    align-items: center;
   }
 }
 
-@media (max-width: 500px) {
-  main {
-    width: 94%;
+@media (max-width: 600px) {
+  .text h1 {
+    font-size: clamp(30px, 9vw, 40px);
+    letter-spacing: 0.08em;
   }
 
-  .hero {
-    gap: 24px;
-    padding: 32px 0;
+  .obrazek-blok {
+    width: 80%;
+    justify-self: start;
   }
 
-  .left {
-    gap: 20px;
-    padding: 0;
+  .logo-model {
+    right: -24%;
+    bottom: -22%;
   }
 
-  .left h1 {
-    font-size: clamp(34px, 12vw, 44px);
+  .buttons {
+    align-items: stretch;
+    width: 100%;
   }
 
-  .left p {
+  /* text na stred, sipka u praveho okraje */
+  a.button {
+    position: relative;
+    justify-content: center;
+    padding: 0 48px;
     font-size: 16px;
-    line-height: 1.55;
+    letter-spacing: 0.08em;
   }
 
-  .right {
-    height: 280px;
+  a.button span {
+    position: absolute;
+    right: 24px;
   }
 }
 
 @media (max-width: 380px) {
-  .left h1 {
-    font-size: 34px;
+  .text h1 {
+    font-size: 28px;
   }
 
-  .left p {
+  .text p {
     font-size: 15px;
   }
 
-  .right {
-    height: 240px;
+  a.button {
+    padding: 0 44px;
+    font-size: 14px;
+  }
+
+  a.button span {
+    right: 20px;
   }
 }

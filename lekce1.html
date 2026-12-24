@@ -6,6 +6,7 @@
     <link rel="icon" href="./images/favicon.png" type="image/png">
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="stylesheet" href="./css/nav.css">
+    <script src="./scripts/menu.js" defer></script>
     <link rel="stylesheet" href="./css/lekce1.css">
 
     <title>BlendIt</title>
@@ -19,34 +20,51 @@
       }
     </script>
     <script src="./scripts/lekce1.js" type="module"></script>
+    <script src="./scripts/zoom.js" defer></script>
 </head>
 
 <body>
-        <header class="header">
-        <a href="./index.html" class="logo">
-            <img src="./images/header-home.png" width="150px" alt="logo">
-        </a>
-
-        <ul class="nav-ul">
-            <li><a href="./index.html">ÚVOD</a></li>
-            <li><a href="./blender.html">BLENDER</a></li>
-            <li><a href="tahak.html">PŘEHLED KLÁVESOVÝCH ZKRATEK</a></li>
-            <li>
-            <a href="#">LEKCE ⤵︎</a>
-            <ul class="dropdown">
-                <li><a class="active" href="lekce1.html">LEKCE 1 - 3D PROSTŘEDÍ</a></li>
-                <li><a href="lekce2.html">LEKCE 2 - ZÁKLADNÍ TRANSFORMACE</a></li>
-                <li><a href="lekce3.html">LEKCE 3 - NOVÉ OBJEKTY</a></li>
-                <li><a href="lekce4.html">LEKCE 4 - ZÁKLADNÍ MODELOVÁNÍ</a></li>
-                <li><a href="lekce5.html">LEKCE 5 - BARVY PRO OBJEKTY</a></li>
-                <li><a href="lekce6.html">LEKCE 6 - KAMERA</a></li>
-                <li><a href="lekce7.html">LEKCE 7 - SVĚTLO</a></li>
-                <li><a href="lekce8.html">LEKCE 8 - RENDER</a></li>
+    <header class="header">
+        <a href="./index.html" class="logo"><img src="./images/header-home.png" width="150" alt="BlendIt - domů"></a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menu">
+            <ul class="nav-ul">
+                <li><a href="./index.html">ÚVOD</a></li>
+                <li><a href="./blender.html">BLENDER</a></li>
+                <li class="dropdown">
+                    <button type="button" class="dropdown-btn active" aria-expanded="false" aria-controls="kurzy-menu">LEKCE</button>
+                    <div class="mega" id="kurzy-menu">
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Základy</p>
+                            <ul>
+                                <li><a href="./lekce0.html">Lekce 0 - Program Tour</a></li>
+                                <li><a href="./lekce1.html" class="active" aria-current="page">Lekce 1 - 3D prostředí</a></li>
+                                <li><a href="./lekce2.html">Lekce 2 - Základní transformace</a></li>
+                                <li><a href="./lekce3.html">Lekce 3 - Nové objekty</a></li>
+                                <li><a href="./lekce4.html">Lekce 4 - Základní modelování</a></li>
+                                <li><a href="./lekce5.html">Lekce 5 - Barvy pro objekty</a></li>
+                                <li><a href="./lekce6.html">Lekce 6 - Kamera</a></li>
+                                <li><a href="./lekce7.html">Lekce 7 - Světlo</a></li>
+                                <li><a href="./lekce8.html">Lekce 8 - Render</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-sloupec">
+                            <p class="mega-nadpis">Pokročilejší</p>
+                            <ul>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 9 - Materiály</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 10 - Textury</span></li>
+                                <li><span class="pripravujeme" title="Připravujeme">Lekce 11 - Animace</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="./o-projektu.html">O PROJEKTU</a></li>
             </ul>
-            </li>
-            <li><a href="./o-projektu.html">O PROJEKTU</a></li>
-        </ul>
-        </header>
+            <a href="./tahak.html" class="zacit">PŘEHLED ZKRATEK</a>
+        </nav>
+    </header>
 
         <section class="hero">
                 <div class="nadpis">
@@ -71,45 +89,160 @@
                 <h2> - ÚVOD</h2>
             </div>
             <div class="kontent">
-                <p>Když poprvé otevřeme Blender, přivítá nás jednoduchá scéna, která by 
-                    měla vypadat podobně jako na obrázku. Tato scéna obsahuje tři základní prvky: kameru, světlo a startovní kostku.</p>
+                <p>Z minulé lekce už tušíš, jak se v Blenderu orientovat. V této lekci se zaměříme přímo na 3D Viewport a na to, jak se v něm pohybovat.</p>
+                <br><p>Všimni si, že výchozí scéna obsahuje tři věci: kameru, světlo a kostku.</p>
                     <div class="obraz1">
-                      <img class="obrazek" src="./img/blender-screen.png" alt="výchozí okno Blender">  
+                      <img class="obrazek" src="./img/blender-screen.png" alt="výchozí okno Blender">
                       <p id="popisek-img">Výchozí okno Blenderu</p>
                     </div>
-                    
             </div>
-           </section>     
+           </section>
 
-           <section id="sekce" class="3d-prostredi">
+           <section id="sekce" class="prostredi-3d">
             <div class="nadpis-sekce">
                 <h2> - 3D PROSTŘEDÍ</h2>
             </div>
-            <div class="kontent">
-                <p>Blender je program určený pro práci v trojrozměrném prostoru.
-                    Pro správnou orientaci je nutné znát jeho souřadnicový systém, kde každý bod ve scéně je definován třemi osami:</p>
+            <div class="kontent-osy">
+                <div class="kontent" id="kontent-levo">
+                    <p>Blender je program pro práci v trojrozměrném prostoru. Pro orientaci v něm potřebuješ znát jeho souřadnicový systém. Každý bod ve scéně je určený třemi osami:</p>
 
-                <ul>
-                    <li><b><span class="red">• Osa X (Červená)</span></b>  - Reprezentuje pohyb do stran (doprava a doleva).</li>
-                    <li><b><span class="green">• Osa Y (Zelená)</span></b>  - Určuje hloubku a vzdálenost (dopředu a dozadu).</li>
-                    <li><b><span class="blue">• Osa Z (Modrá)</span></b> - Definuje vertikální polohu, tedy výšku (nahoru a dolů).</li>
-                </ul>
+                    <ul>
+                        <li><b><span class="red">• Osa X (červená)</span></b> - Do stran (doprava a doleva).</li>
+                        <li><b><span class="green">• Osa Y (zelená)</span></b> - Do hloubky (dopředu a dozadu).</li>
+                        <li><b><span class="blue">• Osa Z (modrá)</span></b> - Výška (nahoru a dolů).</li>
+                    </ul>
+
+                    <p class="tip"><b>TIP:</b> Červenou a zelenou osu uvidíš v Blenderu jako čáry na podlaze. Modrá osa Z se nekreslí, ale najdeš ji vpravo nahoře v barevném kolečku os.</p>
+                </div>
+                <div id="osy" class="osy"></div>
             </div>
            </section>
 
            <section id="sekce" class="pohyb">
                 <div class="nadpis-sekce">
-                    <h2>- POHYB V PROSTŘEDÍ</h2>
+                    <h2> - POHYB V PROSTŘEDÍ</h2>
                 </div>
                 <div class="kontent">
-                    <p>Než se pustíme do úprav objektů, je nutné si osvojit základní ovládání pohledu. Tyto tři jednoduché pohyby nám umožní komfortní navigaci ve scéně:</p>
-                    <ul>
-                        <li><b><span class="orange">• Otáčení pohledu (Orbit)</span></b> - Stiskni a táhni <kbd>MMB</kbd> (Střední tlačítko myši - kolečko).</li>
-                        <li><b><span class="orange">• Přiblížení a oddálení (Zoom)</span></b> -  Pohybuj kolečkem myši dopředu a dozadu.</li>
-                        <li><b><span class="orange">• Posun pohledu do stran (Pan)</span></b> - <kbd>SHIFT</kbd> + <kbd>MMB</kbd> a táhni.</li>
-                    </ul>
+                    <p>Než se pustíme do úprav objektů, musíš si osvojit ovládání pohledu. Tyhle tři pohyby ti stačí k pohodlnému pohybu ve scéně:</p>
+                    <div class="pohyb-karty">
+                        <div class="pohyb-karta" role="button" tabindex="0" aria-pressed="false">
+                            <video src="./videos/pohyb-v-prostredi/otaceni-pohybu.mp4" poster="./videos/pohyb-v-prostredi/otaceni-pohybu.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                            <h3>Otáčení pohledu (Orbit)</h3>
+                            <p>Stiskni a táhni <kbd>MMB</kbd> (prostřední tlačítko myši, kolečko).</p>
+                        </div>
+                        <div class="pohyb-karta" role="button" tabindex="0" aria-pressed="false">
+                            <video src="./videos/pohyb-v-prostredi/priblizeni.mp4" poster="./videos/pohyb-v-prostredi/priblizeni.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                            <h3>Přiblížení a oddálení (Zoom)</h3>
+                            <p>Otáčej kolečkem myši dopředu a dozadu.</p>
+                        </div>
+                        <div class="pohyb-karta" role="button" tabindex="0" aria-pressed="false">
+                            <video src="./videos/pohyb-v-prostredi/posun-pohledu.mp4" poster="./videos/pohyb-v-prostredi/posun-pohledu.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                            <h3>Posun pohledu do stran (Pan)</h3>
+                            <p>Drž <kbd>Shift</kbd>, stiskni <kbd>MMB</kbd> a táhni.</p>
+                        </div>
+                    </div>
+
+                    <p class="tip"><b>TIP:</b> Pracuješ na touchpadu? Zapni Edit ➜ Preferences ➜ Input ➜ Emulate 3 Button Mouse. Pak otáčíš pomocí <kbd>Alt</kbd> + levé tlačítko. Pohled můžeš ovládat i ikonami ruky a lupy vpravo nahoře ve 3D Viewportu.</p>
                 </div>
-                
+           </section>
+
+           <section id="sekce" class="numpad">
+                <div class="nadpis-sekce">
+                    <h2> - POHLEDY NA OBJEKT</h2>
+                </div>
+                <div class="kontent">
+                    <p>Kromě myši jde pohled ovládat i numerickou klávesnicí (numpadem). Je to rychlejší, protože jedním stiskem skočíš do přesného pohledu:</p>
+                    <div class="pohyb-karty karty-vodorovne">
+                        <div class="pohyb-karta">
+                            <img src="./img/pohledy/n0-640.jpg" width="640" height="404" alt="Postavička v rámečku kamery" loading="lazy" class="bez-zoomu">
+                            <div>
+                                <h3>Numpad 0</h3>
+                                <p>Pohled z kamery, tak jak bude vypadat výsledný obrázek.</p>
+                            </div>
+                        </div>
+                        <div class="pohyb-karta">
+                            <img src="./img/pohledy/n1-640.jpg" width="640" height="404" alt="Postavička zepředu" loading="lazy" class="bez-zoomu">
+                            <div>
+                                <h3>Numpad 1</h3>
+                                <p>Pohled zepředu.</p>
+                            </div>
+                        </div>
+                        <div class="pohyb-karta">
+                            <img src="./img/pohledy/n3-640.jpg" width="640" height="404" alt="Postavička zprava, z boku" loading="lazy" class="bez-zoomu">
+                            <div>
+                                <h3>Numpad 3</h3>
+                                <p>Pohled zprava.</p>
+                            </div>
+                        </div>
+                        <div class="pohyb-karta">
+                            <img src="./img/pohledy/n7-640.jpg" width="640" height="402" alt="Postavička shora, je vidět jen hlava" loading="lazy" class="bez-zoomu">
+                            <div>
+                                <h3>Numpad 7</h3>
+                                <p>Pohled shora.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="tip"><b>TIP:</b> S <kbd>Ctrl</kbd> se podíváš z opačné strany (<kbd>Ctrl</kbd> + <kbd>Numpad 1</kbd> je zezadu). Klávesa <kbd>Numpad .</kbd> přiblíží pohled na vybraný objekt, to se hodí, když se ve scéně ztratíš.</p>
+                </div>
+           </section>
+
+           <section id="sekce" class="bez-numpadu">
+                <div class="nadpis-sekce">
+                    <h2> - NEMÁŠ NUMERICKOU KLÁVESNICI?</h2>
+                </div>
+                <div class="kontent">
+                    <ol>
+                        <li>Otevři Edit ➜ Preferences.</li>
+                        <li>Přejdi na záložku Input.</li>
+                        <li>V části Keyboard zapni Emulate Numpad.</li>
+                    </ol>
+                    <p>Od teď ti číselná řada nad písmeny funguje jako numerická klávesnice.<br> Čísla tím ale ztratí své běžné zkratky, třeba přepínání výběru v Edit Mode.</p>
+
+                    <p class="tip"><b>TIP:</b> Bez numpadu můžeš pohled přepnout i klávesou pod <kbd>Esc</kbd>, která otevře kruhové menu s pohledy. Nebo klikni na barevné kolečko os vpravo nahoře.</p>
+                </div>
+           </section>
+
+           <section id="sekce" class="kviz-sekce">
+                <div class="nadpis-sekce">
+                    <h2> - KVÍZ</h2>
+                </div>
+                <div class="kontent">
+                    <div class="kviz">
+                        <div class="otazka" data-spravne="z">
+                            <p>1. Která osa určuje výšku?</p>
+                            <div class="odpovedi">
+                                <button type="button" data-odpoved="x">X</button>
+                                <button type="button" data-odpoved="y">Y</button>
+                                <button type="button" data-odpoved="z">Z</button>
+                            </div>
+                        </div>
+                        <div class="otazka" data-spravne="zelena">
+                            <p>2. Jakou barvu má osa Y?</p>
+                            <div class="odpovedi">
+                                <button type="button" data-odpoved="cervena">červená</button>
+                                <button type="button" data-odpoved="zelena">zelená</button>
+                                <button type="button" data-odpoved="modra">modrá</button>
+                            </div>
+                        </div>
+                        <div class="otazka" data-spravne="shift">
+                            <p>3. Jak posuneš pohled do strany?</p>
+                            <div class="odpovedi">
+                                <button type="button" data-odpoved="mmb">MMB</button>
+                                <button type="button" data-odpoved="shift">Shift + MMB</button>
+                                <button type="button" data-odpoved="kolecko">kolečko</button>
+                            </div>
+                        </div>
+                        <div class="otazka" data-spravne="0">
+                            <p>4. Kterou klávesou se podíváš z kamery?</p>
+                            <div class="odpovedi">
+                                <button type="button" data-odpoved="0">Numpad 0</button>
+                                <button type="button" data-odpoved="1">Numpad 1</button>
+                                <button type="button" data-odpoved="7">Numpad 7</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
            </section>
 
            <section id="sekce" class="shrnuti">
@@ -118,17 +251,18 @@
                 </div>
                 <div class="kontent-shrnuti">
                     <ul>
-                        <li>• Blender pracuje v 3D prostoru definovaném osami <b><span class="red">X</span></b> , <b><span class="green">Y</span></b> a <b><span class="blue">Z</span></b>.</li>
-                        <li>• Pro navigaci nezapomeň na <b><kbd>MMB</kbd></b> (otáčení), <b><kbd>kolečko myši</kbd></b> (zoom) a <kbd>Shift</kbd> + <kbd>MMB</kbd> (posun).</li>
+                        <li>• Blender pracuje v 3D prostoru definovaném osami <b><span class="red">X</span></b>, <b><span class="green">Y</span></b> a <b><span class="blue">Z</span></b>. Osa Z míří nahoru.</li>
+                        <li>• Pro navigaci nezapomeň na <kbd>MMB</kbd> (otáčení), kolečko myši (zoom) a <kbd>Shift</kbd> + <kbd>MMB</kbd> (posun).</li>
+                        <li>• Numerická klávesnice přepíná pohledy: <kbd>0</kbd> je kamera, <kbd>1</kbd> zepředu, <kbd>3</kbd> zprava a <kbd>7</kbd> shora.</li>
                     </ul>
                 </div>
            </section>
 
 
         <section class="move">
-            <p></p>
+            <a href="lekce0.html">< Předchozí lekce </a>
             <p class="center">1</p>
-            <a href="lekce2.html">následující lekce ></a>
+            <a href="lekce2.html"> Následující lekce ></a>
         </section>
 
     </main>
